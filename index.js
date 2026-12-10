@@ -185,7 +185,10 @@ app.post('/webhook', async (req, res) => {
     const userText = messaging.message?.text;
     if (!userText) return;
     const lower = userText.toLowerCase();
-    const isWelcome = history.length === 0 || ['ชุดนอน','ขอดู','ดูสินค้า','สวัสดี','สนใจ','hi','hello','ราคา','มีอะไรบ้าง'].some(k => lower.includes(k));
+
+    // แก้แล้ว: ส่งรูปแค่ครั้งแรกใน 72 ชม. หรือตอนพิมพ์ขอดูสินค้าเท่านั้น
+    const wantsImages = ['ขอดูรูป','ดูสินค้า','ขอดูสินค้า','ดูชุด'].some(k => lower.includes(k));
+    const isWelcome = history.length === 0 || wantsImages;
 
     if (isWelcome) {
       await sendWelcomeSequence(senderId);
