@@ -4,7 +4,6 @@ const { Redis } = require('@upstash/redis');
 const app = express();
 app.use(express.json());
 
-// ให้ Render เสิร์ฟรูปในโฟลเดอร์ images/
 app.use('/images', express.static(path.join(__dirname, 'images')));
 
 const PAGE_ACCESS_TOKEN = process.env.PAGE_ACCESS_TOKEN;
@@ -55,8 +54,13 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 async function getMemory(senderId) {
   try {
     const data = await redis.get(`chat:${senderId}`);
-    return data ? JSON.parse(data) : [];
-  } catch { return []; }
+    if (!data) return [];
+    if (typeof data === 'string') {
+      try { return JSON.parse(data); } catch { return []; }
+    }
+    if (Array.isArray(data)) return data;
+    return [];
+  } catch (e) { console.log('redis get error', e.message); return []; }
 }
 
 async function saveMemory(senderId, history) {
@@ -185,8 +189,6 @@ app.post('/webhook', async (req, res) => {
     const userText = messaging.message?.text;
     if (!userText) return;
     const lower = userText.toLowerCase();
-
-    // แก้แล้ว: ส่งรูปแค่ครั้งแรกใน 72 ชม. หรือตอนพิมพ์ขอดูสินค้าเท่านั้น
     const wantsImages = ['ขอดูรูป','ดูสินค้า','ขอดูสินค้า','ดูชุด'].some(k => lower.includes(k));
     const isWelcome = history.length === 0 || wantsImages;
 
