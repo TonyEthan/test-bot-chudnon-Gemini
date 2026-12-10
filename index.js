@@ -71,7 +71,7 @@ async function saveMemory(senderId, history) {
 
 async function callGeminiText(userText, history) {
   if (!GEMINI_API_KEY) throw new Error('no gemini key');
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent`, {
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_API_KEY },
     body: JSON.stringify({
@@ -112,7 +112,7 @@ async function readImageWithGemini(imageUrl) {
     const imgRes = await fetch(imageUrl);
     const buf = Buffer.from(await imgRes.arrayBuffer());
     const base64 = buf.toString('base64');
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent`, {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_API_KEY },
       body: JSON.stringify({
