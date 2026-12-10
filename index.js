@@ -71,9 +71,9 @@ async function saveMemory(senderId, history) {
 
 async function callGeminiText(userText, history) {
   if (!GEMINI_API_KEY) throw new Error('no gemini key');
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`, {
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_API_KEY },
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
       contents: [...history.map(h => ({ role: h.role, parts: [{ text: h.text }] })), { role: 'user', parts: [{ text: userText }] }],
@@ -81,6 +81,7 @@ async function callGeminiText(userText, history) {
     })
   });
   const data = await res.json();
+  if (data.error) { console.log('gemini error', JSON.stringify(data.error)); throw new Error(data.error.message); }
   return data.candidates?.[0]?.content?.parts?.[0]?.text;
 }
 
@@ -111,9 +112,9 @@ async function readImageWithGemini(imageUrl) {
     const imgRes = await fetch(imageUrl);
     const buf = Buffer.from(await imgRes.arrayBuffer());
     const base64 = buf.toString('base64');
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`, {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_API_KEY },
       body: JSON.stringify({
         contents: [{ parts: [
           { text: 'รูปนี้คือชุดนอนอะไร รหัสอะไรถ้ามองเห็น บอกสี ลาย ราคาคร่าวๆ ตามนี้ กระโจมอก 60 ชุดนอนแขนระบาย 69 เดรสคอกลม 69 ตอบสั้นๆ' },
@@ -122,6 +123,7 @@ async function readImageWithGemini(imageUrl) {
       })
     });
     const data = await res.json();
+    if (data.error) { console.log('gemini image error', JSON.stringify(data.error)); return null; }
     return data.candidates?.[0]?.content?.parts?.[0]?.text;
   } catch (e) { console.log('read image fail', e.message); return null; }
 }
