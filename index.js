@@ -1,18 +1,45 @@
 const express = require('express');
+const path = require('path');
 const { Redis } = require('@upstash/redis');
 const app = express();
 app.use(express.json());
+
+// ให้ Render เสิร์ฟรูปในโฟลเดอร์ images/
+app.use('/images', express.static(path.join(__dirname, 'images')));
 
 const PAGE_ACCESS_TOKEN = process.env.PAGE_ACCESS_TOKEN;
 const VERIFY_TOKEN = process.env.VERIFY_TOKEN || 'test1234';
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const GROQ_API_KEY = process.env.GROQ_API_KEY;
-const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY;
+const BASE_URL = (process.env.BASE_URL || process.env.RENDER_EXTERNAL_URL || '').replace(/\/$/, '');
 
 const redis = Redis.fromEnv();
-const MEMORY_SECONDS = 72 * 60 * 60; // 72 ชม.
+const MEMORY_SECONDS = 72 * 60 * 60;
 
-// โทนบอท แซ่บ ดุ ตลก ห้ามเรียก ลูก หนูๆ
+const IMAGE_ORDER = ['a01','a03','a09','a11','b01','b03','b05','b07','d01','d03','d05','d07','dressmix','krajom1','review1','review2','review3','review4'];
+
+const MSG1 = `ชุดนอนแขนระบาย ✅
+ผ้านิ่มใส่สบาย สีไม่ตก 
+▶ มีกระเป๋า 2 ข้างใส่ของได้จริง
+▶ อกฟรีไซส์ 34 ยืดได้ถึง 52 นิ้ว
+▶ ความยาว 42 นิ้ว 
+
+2 ชุด 69×2=138 +ค่าส่ง 50.-
+4 ชุด 69×4=276.- ส่งฟรี💥
+10 ชุด 69×10=690.-ส่งฟรี💥💥
+ปลายทางไม่บวกเพิ่ม✅
+
+ด่วน❗❗สินค้ามีจำนวนจำกัด`;
+
+const MSG2 = `คละรวมกันได้นะจ้ะ❤❤
+▶ ชุดกระโจมอก 60.-
+▶ ชุดนอนแขนระบาย 69.-
+▶ ชุดเดรสคอกลม 69.-
+
+4 ชุดขึ้นไปส่งฟรี ✅💥`;
+
+const MSG3 = `คุณพี่รับกี่ชุดดีจ้ะ😘`;
+
 const SYSTEM_PROMPT = `คุณเป็นแอดมินร้านชุดนอน ตอบภาษาไทย โทนแซ่บ ดุๆ ตลกๆ ตรงๆ เป็นกันเอง ห้ามเรียกคนทักว่า ลูก หรือ หนูๆ ให้เรียก เธอ ตัวเอง แทน
 สินค้า:
 - ชุดกระโจมอก 60 บาท
@@ -22,6 +49,8 @@ const SYSTEM_PROMPT = `คุณเป็นแอดมินร้านชุ
 - ชุดนอนมีรหัส เช่น A01 A09 B05 D11 ถ้าลูกค้าพิมพ์รหัส ให้บอกราคาและถามว่าจะรับกี่ชุด ขอชื่อ ที่อยู่ เบอร์โทร
 - ถ้าไม่รู้ให้ถามกลับแบบแซ่บๆ อย่ามั่วราคา
 ตอบสั้น กระชับ ขายเก่ง ไม่สุภาพเกินไป`;
+
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
 async function getMemory(senderId) {
   try {
@@ -42,7 +71,7 @@ async function callGeminiText(userText, history) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
+      systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
       contents: [...history.map(h => ({ role: h.role, parts: [{ text: h.text }] })), { role: 'user', parts: [{ text: userText }] }],
       generationConfig: { temperature: 0.8, maxOutputTokens: 500 }
     })
@@ -58,7 +87,7 @@ async function callGroq(userText, history) {
     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${GROQ_API_KEY}` },
     body: JSON.stringify({
       model: 'llama-3.3-70b-versatile',
-      messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...history.map(h => ({ role: h.role, content: h.text })), { role: 'user', content: userText }],
+      messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...history.map(h => ({ role: h.role === 'model' ? 'assistant' : 'user', content: h.text })), { role: 'user', content: userText }],
       temperature: 0.8, max_tokens: 500
     })
   });
@@ -84,7 +113,7 @@ async function readImageWithGemini(imageUrl) {
       body: JSON.stringify({
         contents: [{ parts: [
           { text: 'รูปนี้คือชุดนอนอะไร รหัสอะไรถ้ามองเห็น บอกสี ลาย ราคาคร่าวๆ ตามนี้ กระโจมอก 60 ชุดนอนแขนระบาย 69 เดรสคอกลม 69 ตอบสั้นๆ' },
-          { inline_data: { mime_type: 'image/jpeg', data: base64 } }
+          { inlineData: { mimeType: 'image/jpeg', data: base64 } }
         ]}]
       })
     });
@@ -93,12 +122,36 @@ async function readImageWithGemini(imageUrl) {
   } catch (e) { console.log('read image fail', e.message); return null; }
 }
 
-async function sendMessage(senderId, text) {
+async function sendText(senderId, text) {
   await fetch(`https://graph.facebook.com/v19.0/me/messages?access_token=${PAGE_ACCESS_TOKEN}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ recipient: { id: senderId }, message: { text: text.slice(0, 1900) } })
   });
+}
+
+async function sendImage(senderId, imageUrl) {
+  await fetch(`https://graph.facebook.com/v19.0/me/messages?access_token=${PAGE_ACCESS_TOKEN}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ recipient: { id: senderId }, message: { attachment: { type: 'image', payload: { url: imageUrl, is_reusable: true } } } })
+  });
+}
+
+async function sendWelcomeSequence(senderId) {
+  if (BASE_URL) {
+    for (const code of IMAGE_ORDER) {
+      try {
+        await sendImage(senderId, `${BASE_URL}/images/${code}.jpg`);
+        await sleep(800);
+      } catch (e) { console.log('send image fail', code, e.message); }
+    }
+  }
+  await sendText(senderId, MSG1);
+  await sleep(500);
+  await sendText(senderId, MSG2);
+  await sleep(500);
+  await sendText(senderId, MSG3);
 }
 
 app.get('/', (req, res) => res.send('Bot is running'));
@@ -121,20 +174,30 @@ app.post('/webhook', async (req, res) => {
 
     if (messaging.message?.attachments?.[0]?.type === 'image') {
       const imageUrl = messaging.message.attachments[0].payload.url;
-      await sendMessage(senderId, 'เห็นรูปแล้ว ขอให้บอทส่องแป๊บนึงนะเธอ...');
+      await sendText(senderId, 'เห็นรูปแล้ว ขอให้บอทส่องแป๊บนึงนะเธอ...');
       const desc = await readImageWithGemini(imageUrl);
       const reply = desc ? await askAI(`ลูกค้าส่งรูปมา บอทอ่านรูปได้ว่า: ${desc} ช่วยตอบขายต่อแบบแซ่บๆ`, history) : 'รูปนี้ชัดมากเธอ ชอบตัวนี้ใช่ไหม บอกเลขรหัสมาหน่อยจะเช็คของให้';
       history.push({ role: 'user', text: '[ส่งรูปมา]' }, { role: 'model', text: reply });
       await saveMemory(senderId, history);
-      return await sendMessage(senderId, reply);
+      return await sendText(senderId, reply);
     }
 
     const userText = messaging.message?.text;
     if (!userText) return;
+    const lower = userText.toLowerCase();
+    const isWelcome = history.length === 0 || ['ชุดนอน','ขอดู','ดูสินค้า','สวัสดี','สนใจ','hi','hello','ราคา','มีอะไรบ้าง'].some(k => lower.includes(k));
+
+    if (isWelcome) {
+      await sendWelcomeSequence(senderId);
+      history.push({ role: 'user', text: userText }, { role: 'model', text: '[ส่งรูป + โปรโมชั่น 3 ก้อน]' });
+      await saveMemory(senderId, history);
+      return;
+    }
+
     const reply = await askAI(userText, history);
     history.push({ role: 'user', text: userText }, { role: 'model', text: reply });
     await saveMemory(senderId, history);
-    await sendMessage(senderId, reply);
+    await sendText(senderId, reply);
   } catch (e) { console.log('webhook error', e.message); }
 });
 
