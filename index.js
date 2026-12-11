@@ -1,9 +1,9 @@
-const express = require('express');
+const 【entity-express¦canonical_name=express】 = require('【entity-express¦canonical_name=express】');
 const path = require('path');
 const { Redis } = require('@upstash/redis');
-const app = express();
-app.use(express.json());
-app.use('/images', express.static(path.join(__dirname, 'images')));
+const app = 【entity-express¦canonical_name=express】();
+app.use(【entity-express¦canonical_name=express】.json());
+app.use('/images', 【entity-express¦canonical_name=express】.static(path.join(__dirname, 'images')));
 
 const PAGE_ACCESS_TOKEN = process.env.PAGE_ACCESS_TOKEN;
 const VERIFY_TOKEN = process.env.VERIFY_TOKEN || 'test1234';
@@ -14,8 +14,8 @@ const MEMORY_SECONDS = 72 * 60 * 60;
 
 const IMAGE_ORDER = ['a01','a03','a09','a11','b01','b03','b05','b07','d01','d03','d05','d07','dressmix','krajom1','review1','review2','review3','review4'];
 
-const MSG1 = "ชุดนอนแขนระบาย \u2705\nผ้านิ่มใส่สบาย สีไม่ตก \n\u25b6 มีกระเป๋า 2 ข้างใส่ของได้จริง\n\u25b6 อกฟรีไซส์ 34 ยืดได้ถึง 52 นิ้ว\n\u25b6 ความยาว 42 นิ้ว \n\n2 ชุด 69x2=138 +ค่าส่ง 50.-\n4 ชุด 69x4=276.- ส่งฟรี\u2728\n10 ชุด 69x10=690.-ส่งฟรี\u2728\u2728\nปลายทางไม่บวกเพิ่ม\u2705\n\nด่วน\u2757\u2757สินค้ามีจำนวนจำกัด";
-const MSG2 = "คละรวมกันได้นะจ้ะ\u2764\u2764\n\u25b6 ชุดกระโจมอก 60.-\n\u25b6 ชุดนอนแขนระบาย 69.-\n\u25b6 ชุดเดรสคอกลม 69.-\n\n4 ชุดขึ้นไปส่งฟรี \u2705\u2728";
+const MSG1 = "ชุดนอนแขนระบาย ✅\nผ้านิ่มใส่สบาย สีไม่ตก \n▶ มีกระเป๋า 2 ข้างใส่ของได้จริง\n▶ อกฟรีไซส์ 34 ยืดได้ถึง 52 นิ้ว\n▶ ความยาว 42 นิ้ว \n\n2 ชุด 69x2=138 +ค่าส่ง 50.-\n4 ชุด 69x4=276.- ส่งฟรี✨\n10 ชุด 69x10=690.-ส่งฟรี✨✨\nปลายทางไม่บวกเพิ่ม✅\n\nด่วน❗❗สินค้ามีจำนวนจำกัด";
+const MSG2 = "คละรวมกันได้นะจ้ะ❤❤\n▶ ชุดกระโจมอก 60.-\n▶ ชุดนอนแขนระบาย 69.-\n▶ ชุดเดรสคอกลม 69.-\n\n4 ชุดขึ้นไปส่งฟรี ✅✨";
 const MSG3 = "คุณพี่รับกี่ชุดดีจ้ะ😘";
 
 const SYSTEM_PROMPT = "คุณเป็นแอดมินร้านชุดนอน ตอบภาษาไทย โทนแซ่บ ดุๆ ตลกๆ ตรงๆ เป็นกันเอง ห้ามเรียกคนทักว่า ลูก หรือ หนูๆ ให้เรียก เธอ ตัวเอง คุณพี่ แทน สินค้า: กระโจมอก 60, ชุดนอนแขนระบาย 69, ชุดเดรสคอกลม 69, คละได้ 4 ชุดขึ้นไปส่งฟรี รหัส A และ B คือ ชุดนอนแขนระบาย, รหัส D คือ ชุดเดรสคอกลม ตอบสั้น กระชับ";
@@ -23,7 +23,7 @@ const SYSTEM_PROMPT = "คุณเป็นแอดมินร้านชุ
 const REMOTE_DISTRICTS = ["เกาะช้าง","ทองผาภูมิ","สังขละบุรี","อมก๋อย","ดอยเต่า","ฮอด","สะเมิง","แม่แจ่ม","จอมทอง","กัลยาณิวัฒนา","เวียงแหง","ขุนตาล","เวียงแก่น","เวียงป่าเป้า","แม่สรวย","ปางมะผ้า","สบเมย","แม่ลาน้อย","แม่สะเรียง","ปาย","ขุนยวม","แม่พริก","เถิน","ทุ่งหัวช้าง","บ่อเกลือ","เชียงม่วน","อุ้มผาง","น้ำหนาว","เกาะลันตา","เมืองกระบี่","เกาะยาว","ตะกั่วทุ่ง","ตะกั่วป่า","เกาะพะงัน","เกาะสมุย","เมืองภูเก็ต","กะทู้","ถลาง","ธารโต","บันนังสตา","เบตง","เจาะไอร้อง","จะแนะ","สุไหงปาดี","สุไหงโกลก","สุคิริน","แว้ง","ศรีสาคร","รือเสาะ","ระแงะ","ตากใบ"];
 
 function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
-const thaiNumMap = {'\u0E50':'0','\u0E51':'1','\u0E52':'2','\u0E53':'3','\u0E54':'4','\u0E55':'5','\u0E56':'6','\u0E57':'7','\u0E58':'8','\u0E59':'9'};
+const thaiNumMap = {'๐':'0','๑':'1','๒':'2','๓':'3','๔':'4','๕':'5','๖':'6','๗':'7','๘':'8','๙':'9'};
 function normalizeText(t){
   let s = t || '';
   for(const k in thaiNumMap){ s = s.split(k).join(thaiNumMap[k]); }
@@ -38,13 +38,13 @@ function extractPhones(text){
 function extractCodes(text){
   const s = normalizeText(text);
   const codes = [];
-  const re = /(A|B|D|\u0E40\u0E2D|\u0E1A\u0E35|\u0E14\u0E35|\u0E14)\s*0*(\d{1,3})/gi;
+  const re = /(A|B|D|เอ|บี|ดี|ด)\s*0*(\d{1,3})/gi;
   let m;
   while((m = re.exec(s)) !== null){
     let letter = m[1].toUpperCase();
-    if(letter === '\u0E40\u0E2D') letter = 'A';
-    if(letter === '\u0E1A\u0E35') letter = 'B';
-    if(letter === '\u0E14\u0E35' || letter === '\u0E14') letter = 'D';
+    if(letter === 'เอ') letter = 'A';
+    if(letter === 'บี') letter = 'B';
+    if(letter === 'ดี' || letter === 'ด') letter = 'D';
     const num = m[2].padStart(2,'0');
     const code = letter + num;
     if(!codes.includes(code)) codes.push(code);
@@ -137,7 +137,7 @@ async function readImageWithGemini(imageUrl){
   if(!GEMINI_API_KEY) return null;
   try{
     const imgRes = await fetch(imageUrl);
-    const buf = globalThis.Buffer.from(await imgRes.arrayBuffer());
+    const buf = globalThis.【entity-Buffer¦canonical_name=Buffer】.from(await imgRes.arrayBuffer());
     const base64 = buf.toString('base64');
     const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent', {
       method: 'POST',
@@ -164,11 +164,11 @@ async function sendWelcomeSequence(senderId){
   await sendText(senderId, MSG1); await sleep(500); await sendText(senderId, MSG2); await sleep(500); await sendText(senderId, MSG3);
 }
 async function sendClosing(senderId){
-  await sendText(senderId, '\uD83D\uDCCCท่านที่สั่งเก็บปลายทาง และมีความรับผิดชอบในการรับสินค้า\uD83D\uDC9E\uD83D\uDC9E\n\nขอให้สุขภาพแข็งแรง ปลอดภัยจากสิ่งอันตรายทั้งปวง มีเงิน มีทองใช้ตลอด ขอให้เจริญ ยิ่งๆขึ้นไปค่า\uD83D\uDE4F\uD83D\uDE4F\uD83D\uDE4F😍😘');
+  await sendText(senderId, '📌ท่านที่สั่งเก็บปลายทาง และมีความรับผิดชอบในการรับสินค้า💞💞\n\nขอให้สุขภาพแข็งแรง ปลอดภัยจากสิ่งอันตรายทั้งปวง มีเงิน มีทองใช้ตลอด ขอให้เจริญ ยิ่งๆขึ้นไปค่า🙏🙏🙏😍😘');
   await sleep(500);
   try{ if(BASE_URL) await sendImage(senderId, BASE_URL + '/images/addline.jpg'); } catch(e){ console.log('addline fail', e.message); }
   await sleep(500);
-  await sendText(senderId, 'แอดไลน์ เพิ่มเพื่อน \nรับโปรโมชั่นพิเศษ\u2728\u2728\n\nและอัพเดตลายๆใหม่ๆก่อนใครจ้ะ\u2764\u2764\u2764');
+  await sendText(senderId, 'แอดไลน์ เพิ่มเพื่อน \nรับโปรโมชั่นพิเศษ✨✨\n\nและอัพเดตลายๆใหม่ๆก่อนใครจ้ะ❤❤❤');
 }
 app.get('/', function(req,res){ res.send('Bot is running'); });
 app.get('/webhook', function(req,res){
@@ -215,7 +215,7 @@ app.post('/webhook', async function(req,res){
       history.push({ role: 'user', text: userText }, { role: 'model', text: reply }); await saveState(senderId, state); return await sendText(senderId, reply);
     }
     if(lower.includes('แจ้งที่อยู่') || lower.includes('ขอแจ้งชื่อ') || lower.includes('แจ้งชื่อและเบอร์')){
-      const reply = 'ได้เลยจ้า ส่งมาได้เลยจ้า\n\nรบกวนขอ\nชื่อ \nเบอร์โทรและเบอร์โทรสำรอง \nที่อยู่จร้า\uD83D\uDCEC😘';
+      const reply = 'ได้เลยจ้า ส่งมาได้เลยจ้า\n\nรบกวนขอ\nชื่อ \nเบอร์โทรและเบอร์โทรสำรอง \nที่อยู่จร้า📬😘';
       history.push({ role: 'user', text: userText }, { role: 'model', text: reply }); await saveState(senderId, state); return await sendText(senderId, reply);
     }
     if(order.stage === 'await_phone_confirm'){
@@ -240,24 +240,24 @@ app.post('/webhook', async function(req,res){
         order.payment = 'transfer'; order.stage = 'await_transfer_confirm';
         const total = order.total || 0;
         await sendText(senderId, 'ได้จ้า'); await sleep(400);
-        await sendText(senderId, 'ธนาคาร ออมสิน \u25b6\n020475444160\nพิพัฒน์ รู้ประกอบกิจ\u2705'); await sleep(400);
+        await sendText(senderId, 'ธนาคาร ออมสิน ▶\n020475444160\nพิพัฒน์ รู้ประกอบกิจ✅'); await sleep(400);
         await sendText(senderId, 'ยอด ' + total + '.-จ้า'); await sleep(400);
         await sendText(senderId, 'กราบขอบพระคุณที่ให้ความไว้วางใจค่า😘');
         history.push({ role: 'user', text: userText }, { role: 'model', text: '[ส่งเลขบัญชีโอนเงิน]' }); await saveState(senderId, state); return;
       }
-      if(lower.includes('ปลายทาง') || lower.includes('cod') || lower.includes('เก็บปลายทาง')){
+      if(lower.includes('ปลายทาง') || lower.includes('cod') || lower.includes('เก็บปลายทาง') || lower.includes('ปท')){
         order.payment = 'cod'; order.stage = 'await_phone_confirm';
         await sendText(senderId, 'ได้จ้า เก็บปลายทางต้องติดต่อได้นะจ้ะ😘'); await sleep(400);
         const p = order.phone || '08x-xxx-xxxx';
-        await sendText(senderId, p + '\n\n\uD83D\uDC46\uD83D\uDC46รบกวน ตรวจสอบเบอร์โทรอีก 1 รอบจ้า\n.\n.\nเบอร์โทรถูกต้องนะจ้ะ\u263A🥰');
+        await sendText(senderId, p + '\n\n👆👆รบกวน ตรวจสอบเบอร์โทรอีก 1 รอบจ้า\n.\n.\nเบอร์โทรถูกต้องนะจ้ะ☺🥰');
         history.push({ role: 'user', text: userText }, { role: 'model', text: '[ส่งขั้นตอนปลายทาง]' }); await saveState(senderId, state); return;
       }
       // คำพิมพ์ผิดแต่ใกล้เคียงปลายทาง - ให้คิดเป็นปลายทางไปเลย ตามสคริปต์ ไม่ให้ Gemini เดาเอง
-      if(lower.includes('ปาย') || lower.includes('ปลาย') || lower.includes('ปายทอง') || lower.includes('ปลายทาว') || lower.includes('ปายทาว') || lower.includes('ปลายทอง') || lower.includes('ปลายทางง') || lower.includes('ปายทางง')){
+      if(lower.includes('ปาย') || lower.includes('ปลาย') || lower.includes('ปท') || lower.includes('ปายทอง') || lower.includes('ปลายทาว') || lower.includes('ปายทาว') || lower.includes('ปลายทอง') || lower.includes('ปลายทางง') || lower.includes('ปายทางง')){
         order.payment = 'cod'; order.stage = 'await_phone_confirm';
         await sendText(senderId, 'ได้จ้า เก็บปลายทางต้องติดต่อได้นะจ้ะ😘'); await sleep(400);
         const p2 = order.phone || '08x-xxx-xxxx';
-        await sendText(senderId, p2 + '\n\n\uD83D\uDC46\uD83D\uDC46รบกวน ตรวจสอบเบอร์โทรอีก 1 รอบจ้า\n.\n.\nเบอร์โทรถูกต้องนะจ้ะ\u263A🥰');
+        await sendText(senderId, p2 + '\n\n👆👆รบกวน ตรวจสอบเบอร์โทรอีก 1 รอบจ้า\n.\n.\nเบอร์โทรถูกต้องนะจ้ะ☺🥰');
         history.push({ role: 'user', text: userText }, { role: 'model', text: '[ลูกค้าพิมพ์ ปายทอง / คำใกล้เคียง -> ตีเป็นปลายทางตามสคริปต์]' }); await saveState(senderId, state); return;
       }
       if(lower.includes('ไม่สะดวก')){
@@ -312,7 +312,7 @@ app.post('/webhook', async function(req,res){
       const calc = calcTotal(order.qty, order.remote);
       order.total = calc.total;
       const prod = productNameFromCodes(codes);
-      const reply = 'ได้เลยจ้า\n' + prod + ' ' + codes.join('+') + ' รวม ' + order.qty + ' ชุด=' + calc.total + '.-จ้า\n\nรบกวนขอ\nชื่อ \nเบอร์โทรและเบอร์โทรสำรอง \nที่อยู่จร้า\uD83D\uDCEC😘\n\nสินค้าส่งทันที ส่งถึงมือใน 3-4 วันจ้าา\uD83D\uDE80\uD83D\uDE80\uD83D\uDE80';
+      const reply = 'ได้เลยจ้า\n' + prod + ' ' + codes.join('+') + ' รวม ' + order.qty + ' ชุด=' + calc.total + '.-จ้า\n\nรบกวนขอ\nชื่อ \nเบอร์โทรและเบอร์โทรสำรอง \nที่อยู่จร้า📬😘\n\nสินค้าส่งทันที ส่งถึงมือใน 3-4 วันจ้าา🚀🚀🚀';
       order.stage = 'await_address';
       history.push({ role: 'user', text: userText }, { role: 'model', text: reply }); await saveState(senderId, state); return await sendText(senderId, reply);
     }
@@ -325,11 +325,11 @@ app.post('/webhook', async function(req,res){
       let reply = '';
       if(order.codes && order.codes.length){
         const prod = productNameFromCodes(order.codes);
-        reply = 'ได้เลยจ้า\n' + prod + ' ' + order.codes.join('+') + ' รวม ' + order.qty + ' ชุด=' + calc.total + '.-จ้า\n\nรบกวนขอ\nชื่อ \nเบอร์โทรและเบอร์โทรสำรอง \nที่อยู่จร้า\uD83D\uDCEC😘\n\nสินค้าส่งทันที ส่งถึงมือใน 3-4 วันจ้าา\uD83D\uDE80\uD83D\uDE80\uD83D\uDE80';
+        reply = 'ได้เลยจ้า\n' + prod + ' ' + order.codes.join('+') + ' รวม ' + order.qty + ' ชุด=' + calc.total + '.-จ้า\n\nรบกวนขอ\nชื่อ \nเบอร์โทรและเบอร์โทรสำรอง \nที่อยู่จร้า📬😘\n\nสินค้าส่งทันที ส่งถึงมือใน 3-4 วันจ้าา🚀🚀🚀';
       } else if(qty >= 4){
-        reply = 'ได้เลยจ้า ' + calc.total + '.-ส่งฟรีจ้า😘\n\nรบกวนขอ\nชื่อ \nเบอร์โทรและเบอร์โทรสำรอง \nที่อยู่จร้า\uD83D\uDCEC😘\n\nสินค้าส่งทันที ส่งถึงมือใน 3-4 วันจ้าา\uD83D\uDE80\uD83D\uDE80\uD83D\uDE80';
+        reply = 'ได้เลยจ้า ' + calc.total + '.-ส่งฟรีจ้า😘\n\nรบกวนขอ\nชื่อ \nเบอร์โทรและเบอร์โทรสำรอง \nที่อยู่จร้า📬😘\n\nสินค้าส่งทันที ส่งถึงมือใน 3-4 วันจ้าา🚀🚀🚀';
       } else {
-        reply = (qty*69+50) + '.-จ้า\n\nแจ้งสี(กรณีที่ลค.ยังไม่ได้แจ้งสี) และที่อยู่ได้เลยจ้า\n\nรบกวนขอ\nชื่อ \nเบอร์โทรและเบอร์โทรสำรอง \nที่อยู่จร้า\uD83D\uDCEC😘\n\nสินค้าส่งทันที ส่งถึงมือใน 3-4 วันจ้าา\uD83D\uDE80\uD83D\uDE80\uD83D\uDE80';
+        reply = (qty*69+50) + '.-จ้า\n\nแจ้งสี(กรณีที่ลค.ยังไม่ได้แจ้งสี) และที่อยู่ได้เลยจ้า\n\nรบกวนขอ\nชื่อ \nเบอร์โทรและเบอร์โทรสำรอง \nที่อยู่จร้า📬😘\n\nสินค้าส่งทันที ส่งถึงมือใน 3-4 วันจ้าา🚀🚀🚀';
       }
       order.stage = 'await_address';
       history.push({ role: 'user', text: userText }, { role: 'model', text: reply }); await saveState(senderId, state); return await sendText(senderId, reply);
