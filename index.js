@@ -252,21 +252,28 @@ async function readImageCodeWithGemini(imageUrl){
   if(!GEMINI_API_KEY) return null;
   try{
     const imgRes = await fetch(imageUrl);
+    const contentType = (imgRes.headers && imgRes.headers.get && imgRes.headers.get('content-type')) ? imgRes.headers.get('content-type').split(';')[0].trim() : 'image/jpeg';
+    const mimeType = contentType.startsWith('image/') ? contentType : 'image/jpeg';
     const buf = globalThis.Buffer.from(await imgRes.arrayBuffer());
     const base64 = buf.toString('base64');
     const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_API_KEY },
-      body: JSON.stringify({ contents: [{ parts: [{ text: 'รูปนี้คือสินค้าชุดนอน มีป้ายรหัสตัวอักษรสีแดงมุมบน เช่น A01 B03 D05 ให้ตอบแค่รหัสนั้นตัวเดียว เช่น A01 ถ้ามองไม่เห็นป้ายรหัสให้ตอบว่า NOCODE เท่านั้น ห้ามเดา ห้ามแต่งสีลาย' }, { inlineData: { mimeType: 'image/jpeg', data: base64 } }] }] })
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: 'รูปนี้คือสินค้าชุดนอน มีรหัสสินค้าตรงมุมภาพ เช่น A01 B03 D05 ด87 ด88 อาจอยู่ในป้ายสี่เหลี่ยมสีแดง (บางรูปมี 2 บรรทัด เช่น สีอยู่บรรทัดบน รหัสอยู่บรรทัดล่าง) หรือเป็นตัวหนังสือสีดำพิมพ์บนพื้นหลังโดยไม่มีป้ายสีแดง ให้ตอบเฉพาะรหัสตัวอักษรตามด้วยตัวเลข 1 ตัวเท่านั้น เช่น A21 หรือ ด87 ห้ามใส่คำอื่น ถ้ามองไม่เห็นรหัสจริงๆ ให้ตอบว่า NOCODE เท่านั้น ห้ามเดา ห้ามแต่งสีลาย' }, { inlineData: { mimeType: mimeType, data: base64 } }] }],
+        generationConfig: { temperature: 0, maxOutputTokens: 20 }
+      })
     });
     const data = await res.json();
     if(data.error) return null;
     const txt = data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts ? data.candidates[0].content.parts[0].text : '';
-    const m = txt.match(/([ABD])\s*0*(\d{1,3})/i);
+    const cleanTxt = normalizeText(txt).trim();
+    if(cleanTxt.toUpperCase().includes('NOCODE')) return null;
+    const m = cleanTxt.match(/(?:^|[^A-Za-z\u0E00-\u0E7F])([ABD\u0E14\u0E04\u0E15])\s*0*(\d{1,3})/i);
     if(!m) return null;
     const letter = m[1].toUpperCase();
     const num = m[2].padStart(2,'0');
-    if(letter === 'D') return 'ด' + num;
+    if(letter === 'D' || letter === '\u0E14' || letter === '\u0E04' || letter === '\u0E15') return '\u0E14' + num;
     return letter + num;
   } catch(e){ console.log('read image code fail', e.message); return null; }
 }
