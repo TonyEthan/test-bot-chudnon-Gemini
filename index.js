@@ -18,7 +18,7 @@ const MSG1 = "ชุดนอนแขนระบาย \u2705\nผ้านิ
 const MSG2 = "คละรวมกันได้นะจ้ะ\u2764\u2764\n\u25b6 ชุดกระโจมอก 60.-\n\u25b6 ชุดนอนแขนระบาย 69.-\n\u25b6 ชุดเดรสคอกลม 69.-\n\n4 ชุดขึ้นไปส่งฟรี \u2705\u2728";
 const MSG3 = "คุณพี่รับกี่ชุดดีจ้ะ😘";
 
-const SYSTEM_PROMPT = "คุณเป็นแอดมินร้านชุดนอน ตอบภาษาไทย สุภาพ เรียบร้อย ตอบตามคำสั่งและสคริปต์ที่กำหนดให้เท่านั้น ห้ามแต่งประโยคเอง ห้ามเดา ห้ามแซ่บ ห้ามดุ ห้ามตลก ห้ามประชด ห้ามดุลูกค้า ห้ามพูดว่า อ่านหนังสือออกไหม ห้ามพูดว่า ถามแปลก ห้ามพูดว่า จัดไป๊ะ ห้ามชิงสรุปออเดอร์เองก่อนลูกค้าเลือกวิธีจ่ายเงิน เรียกลูกค้าว่า คุณพี่ เท่านั้น ห้ามเรียก ลูก หนูๆ เธอ ตัวเอง หรือคำอื่น สินค้า: กระโจมอก 60, ชุดนอนแขนระบาย 69, ชุดเดรสคอกลม 69, คละได้ 4 ชุดขึ้นไปส่งฟรี รหัส A และ B คือ ชุดนอนแขนระบาย, รหัส ด คือ ชุดเดรสคอกลม ไม่มีลาย D ตัว D ในชื่อไฟล์คือลาย ด เพราะ GitHub ต้องเป็นภาษาอังกฤษเท่านั้น ลูกค้าพิมพ์ ค ต ให้คิดเป็น ด เพราะพิมพ์ผิด ถ้าลูกค้ายังไม่สั่ง ให้จบด้วย คุณพี่รับกี่ชุดดีจ้ะ😘 ตอบสั้น กระชับ ใช้ราคาตามนี้เท่านั้น ห้ามคิดราคาเอง ถ้าถามน้ำหนัก/ไซส์/อก/รอบอก/ใส่ได้ไหม ตอบตามนี้เท่านั้น: เป็นฟรีไซส์ จ้า แขนระบาย รอบหน้าอก 34-50 นิ้ว ยาว 41-42 นิ้ว ชุดเดรสคอกลมมีแขน รอบหน้าอก 32-44 นิ้ว ยาว 41-42 นิ้ว กระโจมอก รอบหน้าอก 29-48 นิ้ว ยาว 41-42 นิ้ว ขอรอบอกไม่เกินนี้จ้า ห้ามเดาตัวเลขอื่น ปลายทางไม่บวกเพิ่ม ห้ามพูดว่าเก็บปลายทางบวกเพิ่มหรือ +30 เด็ดขาด หากแจ้งค่าพื้นที่ห่างไกล +50 แล้วลูกค้าตอบตกลงหรือแปลว่าสะดวก เช่น ได้ สะดวก รับ ส่งมาเลย ให้ตอบแค่ประโยคนี้เท่านั้น: คุณพี่สะดวกปลายทางหรือโอนดีจ้ะ😘";
+const SYSTEM_PROMPT = "คุณเป็นแอดมินร้านชุดนอน ตอบภาษาไทย สุภาพ เรียบร้อย ตอบตามคำสั่งและสคริปต์ที่กำหนดให้เท่านั้น ห้ามแต่งประโยคเอง ห้ามเดา ห้ามแซ่บ ห้ามดุ ห้ามตลก ห้ามประชด ห้ามดุลูกค้า ห้ามพูดว่า อ่านหนังสือออกไหม ห้ามพูดว่า ถามแปลก ห้ามพูดว่า จัดไป๊ะ ห้ามชิงสรุปออเดอร์เองก่อนลูกค้าเลือกวิธีจ่ายเงิน เรียกลูกค้าว่า คุณพี่ เท่านั้น ห้ามเรียก ลูก หนูๆ เธอ ตัวเอง หรือคำอื่น สินค้า: กระโจมอก 60, ชุดนอนแขนระบาย 69, ชุดเดรสคอกลม 69, คละได้ 4 ชุดขึ้นไปส่งฟรี รหัส A และ B คือ ชุดนอนแขนระบาย, รหัส ด คือ ชุดเดรสคอกลม ไม่มีลาย D ตัว D ในชื่อไฟล์คือลาย ด เพราะ GitHub ต้องเป็นภาษาอังกฤษเท่านั้น ลูกค้าพิมพ์ ค ต ให้คิดเป็น ด เพราะพิมพ์ผิด ถ้าลูกค้ายังไม่สั่ง ให้จบด้วย คุณพี่รับกี่ชุดดีจ้ะ😘 ตอบสั้น กระชับ ใช้ราคาตามนี้เท่านั้น ห้ามคิดราคาเอง ถ้าถามน้ำหนัก/ไซส์/อก/รอบอก/ใส่ได้ไหม ตอบตามนี้เท่านั้น: เป็นฟรีไซส์ จ้า แขนระบาย รอบหน้าอก 34-50 นิ้ว ยาว 41-42 นิ้ว ชุดเดรสคอกลมมีแขน รอบหน้าอก 32-44 นิ้ว ยาว 41-42 นิ้ว กระโจมอก รอบหน้าอก 29-48 นิ้ว ยาว 41-42 นิ้ว ขอรอบอกไม่เกินนี้จ้า ห้ามเดาตัวเลขอื่น ปลายทางไม่บวกเพิ่ม ห้ามพูดว่าเก็บปลายทางบวกเพิ่มหรือ +30 เด็ดขาด หากแจ้งค่าพื้นที่ห่างไกล +50 แล้วลูกค้าตอบตกลงหรือแปลว่าสะดวก เช่น ได้ สะดวก รับ ส่งมาเลย ให้ตอบแค่ประโยคนี้เท่านั้น: คุณพี่สะดวกปลายทางหรือโอนดีจ้ะ😘 ถ้าลูกค้าให้เบอร์มือถือมาแล้ว 1 เบอร์ที่ครบ 10 หลัก ห้ามถามหาเบอร์สำรองซ้ำเด็ดขาด ให้ไปขั้นตอนถัดไปเลย ต้องเช็คเบอร์มือถือทุกครั้งว่าครบ 10 หลักไหม ถ้าไม่ครบ 10 หลักให้ตอบแค่ประโยคนี้เท่านั้น: เบอร์โทรไม่ครบจ้าคุณพี่ ขออีกรอบค่า🙏 หากลูกค้าอยู่พื้นที่ห่างไกลต้องตอบตามสคริปต์นี้เท่านั้น ห้ามย่อประโยคเอง: ขออภัยค่า อำเภอ ที่คุณพี่อยู่เป็นพื้นที่ห่างไกล จะ+50.- (เว้น 1 บรรทัด) ยอดเดิม+50=ยอดใหม่.-ค่า (ขึ้นบรรทัดใหม่) คุณพี่สะดวกไหมจ้ะ🥹🥹";
 
 const REMOTE_DISTRICTS = ["เกาะช้าง","ทองผาภูมิ","สังขละบุรี","อมก๋อย","ดอยเต่า","ฮอด","สะเมิง","แม่แจ่ม","จอมทอง","กัลยาณิวัฒนา","เวียงแหง","ขุนตาล","เวียงแก่น","เวียงป่าเป้า","แม่สรวย","ปางมะผ้า","สบเมย","แม่ลาน้อย","แม่สะเรียง","ปาย","ขุนยวม","แม่พริก","เถิน","ทุ่งหัวช้าง","บ่อเกลือ","เชียงม่วน","อุ้มผาง","น้ำหนาว","เกาะลันตา","เมืองกระบี่","เกาะยาว","ตะกั่วทุ่ง","ตะกั่วป่า","เกาะพะงัน","เกาะสมุย","เมืองภูเก็ต","กะทู้","ถลาง","ธารโต","บันนังสตา","เบตง","เจาะไอร้อง","จะแนะ","สุไหงปาดี","สุไหงโกลก","สุคิริน","แว้ง","ศรีสาคร","รือเสาะ","ระแงะ","ตากใบ"];
 
@@ -30,10 +30,44 @@ function normalizeText(t){
   return s;
 }
 function extractPhones(text){
-  const m = normalizeText(text).match(/0\d{2}[-\s]?\d{3}[-\s]?\d{4}/g) || [];
+  const s = normalizeText(text);
+  const re = /(?:^|[^0-9])(0\d{2}[-\s]?\d{3}[-\s]?\d{4})(?=$|[^0-9])/g;
   const out = [];
-  for(const p of m){ const c = p.replace(/[-\s]/g,''); if(c.length === 10 && !out.includes(c)) out.push(c); }
+  let m;
+  while((m = re.exec(s)) !== null){
+    const c = m[1].replace(/[-\s]/g,'');
+    if(c.length === 10 && !out.includes(c)) out.push(c);
+  }
   return out;
+}
+function hasIncompletePhone(text){
+  if(!text) return false;
+  const s = normalizeText(text);
+  if(s.includes('020475444160')) return false;
+  const withoutValid = s.replace(/(^|[^0-9])0\d{2}[-\s]?\d{3}[-\s]?\d{4}(?=$|[^0-9])/g, '$1 ');
+  const matches = withoutValid.match(/(?:^|[^0-9\/])(0\d(?:[-\s]?\d){4,10})(?=$|[^0-9\/])/g) || [];
+  for(const raw of matches){
+    const digits = raw.replace(/[^0-9]/g, '');
+    if(digits.length >= 6 && digits.length !== 10 && digits.length <= 11) return true;
+  }
+  return false;
+}
+function isIncompleteDigitsOnly(text){
+  if(!text) return false;
+  const s = normalizeText(text).replace(/เบอร์โทร|เบอร์มือถือ|เบอร์|โทร|ค่ะ|ครับ|จ้า|จ้ะ|นะ|คะ/g, '').trim();
+  if(!/^[\d\-\s]+$/.test(s)) return false;
+  const digits = s.replace(/[^0-9]/g, '');
+  return digits.length >= 6 && digits.length !== 10;
+}
+function hasAddressMarker(text){
+  if(!text) return false;
+  const s = normalizeText(text);
+  if(s.includes('ม.') || s.includes('ต.') || s.includes('อ.') || s.includes('จ.') || s.includes('ซ.') || s.includes('ถ.') || s.includes('บ้าน') || s.includes('ซอย') || s.includes('ถนน') || s.includes('ตำบล') || s.includes('อำเภอ') || s.includes('จังหวัด') || s.includes('หมู่') || s.includes('แขวง') || s.includes('เขต') || s.includes('กทม') || s.includes('กรุงเทพ') || s.includes('เลขที่') || /\d{5}/.test(s)) return true;
+  if(/(?:^|[\s"'])[ตอจ]\s+[ก-ฮ]/.test(s)) return true;
+  if(/ตต[ก-ฮ]/.test(s)) return true;
+  if(/\d+\/\d+/.test(s)) return true;
+  if(isRemote(s)) return true;
+  return false;
 }
 function formatPhone(phone){
   if(!phone) return '08x-xxx-xxxx';
@@ -551,6 +585,10 @@ async function handleOneMessaging(messaging){
           history.push({ role: 'user', text: userText }, { role: 'model', text: reply }); await saveState(senderId, state); return await sendText(senderId, reply);
         }
       }
+      if(hasIncompletePhone(userText) || isIncompleteDigitsOnly(userText)){
+        const reply = 'เบอร์โทรไม่ครบจ้าคุณพี่ ขออีกรอบค่า🙏';
+        history.push({ role: 'user', text: userText }, { role: 'model', text: reply }); await saveState(senderId, state); return await sendText(senderId, reply);
+      }
     }
     if(order.stage === 'await_payment' || order.stage === 'await_address'){
       if(lower.includes('โอน')){
@@ -589,10 +627,12 @@ async function handleOneMessaging(messaging){
       return await sendClosing(senderId);
     }
     const phonesInMsg = extractPhones(userText);
-    const _hasAddrMark = userText.includes('ม.') || userText.includes('ต.') || userText.includes('อ.') || userText.includes('จ.') || userText.includes('บ้าน') || userText.includes('ซอย') || userText.includes('ถนน') || /\d{5}/.test(userText);
+    const _incompletePhone = phonesInMsg.length === 0 && hasIncompletePhone(userText);
+    const _hasAddrMark = hasAddressMarker(userText);
     const _looksAddrNoPhone = phonesInMsg.length === 0 && _hasAddrMark && (userText.split('\n').length >= 2 || userText.length > 20) && !isCOD(userText) && !isTransfer(userText) && order.stage !== 'await_payment' && order.stage !== 'await_phone_confirm';
     if(_looksAddrNoPhone){
-      const _lines = userText.split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
+      const _addrTextRaw = _incompletePhone ? normalizeText(userText).replace(/(^|[^0-9\/])0\d(?:[-\s]?\d){4,10}(?=$|[^0-9\/])/g, '$1 ').trim() : userText;
+      const _lines = _addrTextRaw.split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
       let _name = order.name || '';
       if(_lines.length){
         const _first = _lines[0].replace(/0\d{2}[-\s]?\d{3}[-\s]?\d{4}/g,'').trim();
@@ -600,10 +640,21 @@ async function handleOneMessaging(messaging){
       }
       order.name = cleanName(_name);
       if(_lines.length >= 2) order.address = cleanAddress(_lines.slice(1).join(' '));
-      else order.address = cleanAddress(userText.replace(_name,''));
+      else order.address = cleanAddress(_addrTextRaw.replace(_name,''));
       order.stage = 'await_phone';
-      history.push({ role: 'user', text: userText }, { role: 'model', text: '[ที่อยู่มาแต่ไม่มีเบอร์ - ถามเบอร์]' }); await saveState(senderId, state);
-      return await sendText(senderId, 'ขอเบอร์มือถือด้วยจ้า😘');
+      if(_incompletePhone){
+        const _replyInc = 'เบอร์โทรไม่ครบจ้าคุณพี่ ขออีกรอบค่า🙏';
+        history.push({ role: 'user', text: userText }, { role: 'model', text: '[ที่อยู่มาแต่เบอร์ไม่ครบ 10 หลัก] ' + _replyInc }); await saveState(senderId, state);
+        return await sendText(senderId, _replyInc);
+      }
+      const _replyAskPhone = 'ขอเบอร์โทรและเบอร์โทรสำรองด้วยจ้าคุณพี่ 🙏';
+      history.push({ role: 'user', text: userText }, { role: 'model', text: '[ที่อยู่มาแต่ไม่มีเบอร์ - ถามเบอร์] ' + _replyAskPhone }); await saveState(senderId, state);
+      return await sendText(senderId, _replyAskPhone);
+    }
+    if(order.stage === 'await_phone' && phonesInMsg.length === 0 && (_incompletePhone || isIncompleteDigitsOnly(userText))){
+      const _replyInc = 'เบอร์โทรไม่ครบจ้าคุณพี่ ขออีกรอบค่า🙏';
+      history.push({ role: 'user', text: userText }, { role: 'model', text: '[เบอร์ไม่ครบ 10 หลัก] ' + _replyInc }); await saveState(senderId, state);
+      return await sendText(senderId, _replyInc);
     }
     if(order.stage === 'await_phone' && phonesInMsg.length > 0){
       order.phone = phonesInMsg[0]; if(phonesInMsg[1]) order.phone2 = phonesInMsg[1];
@@ -623,31 +674,36 @@ async function handleOneMessaging(messaging){
         const _base2 = calcTotal(order.qty || 4, false).total;
         const _new2 = calcTotal(order.qty || 4, true).total;
         order.total = _new2;
-        const _reply2 = 'ขออภัยค่า อำเภอ ที่คุณพี่อยู่เป็นพื้นที่ห่างไกล จะ+50.-\n\n' + _base2 + '+50=' + _new2 + '.-ค่า\nคุณพี่สะดวกไหมจ้ะ';
+        const _reply2 = 'ขออภัยค่า อำเภอ ที่คุณพี่อยู่เป็นพื้นที่ห่างไกล จะ+50.-\n\n' + _base2 + '+50=' + _new2 + '.-ค่า\nคุณพี่สะดวกไหมจ้ะ🥹🥹';
         order.stage = 'await_payment';
         history.push({ role: 'user', text: userText }, { role: 'model', text: _reply2 }); await saveState(senderId, state); return await sendText(senderId, _reply2);
       }
       order.stage = 'await_payment';
       history.push({ role: 'user', text: userText }, { role: 'model', text: 'คุณพี่สะดวกปลายทางหรือโอนดีจ้ะ😘' }); await saveState(senderId, state); return await sendText(senderId, 'คุณพี่สะดวกปลายทางหรือโอนดีจ้ะ😘');
     }
-    const looksLikeAddress = phonesInMsg.length > 0 && (userText.includes('ม.') || userText.includes('ต.') || userText.includes('อ.') || userText.includes('จ.') || userText.includes('บ้าน') || /\d{5}/.test(userText) || userText.split('\n').length >= 2);
+    if(_incompletePhone){
+      const _replyInc = 'เบอร์โทรไม่ครบจ้าคุณพี่ ขออีกรอบค่า🙏';
+      history.push({ role: 'user', text: userText }, { role: 'model', text: '[เบอร์ไม่ครบ 10 หลัก] ' + _replyInc }); await saveState(senderId, state);
+      return await sendText(senderId, _replyInc);
+    }
+    const looksLikeAddress = phonesInMsg.length > 0 && (_hasAddrMark || userText.split('\n').length >= 2);
     if(looksLikeAddress){
       const lines = userText.split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
       let name = order.name || '';
       if(lines.length){
-        const first = lines[0].replace(/0\d{9}/g,'').trim();
+        const first = lines[0].replace(/0\d{2}[-\s]?\d{3}[-\s]?\d{4}/g,'').trim();
         if(first && !first.match(/^\d/)) name = first;
       }
       order.name = cleanName(name); order.phone = phonesInMsg[0]; if(phonesInMsg[1]) order.phone2 = phonesInMsg[1];
       if(lines.length >= 3) order.address = cleanAddress(lines.slice(1).join(' ').replace(order.phone,'').replace(/\(?\d{5}\)?/,''));
       else order.address = cleanAddress(userText.replace(name,'').replace(order.phone,''));
-      const remote = isRemote(userText);
+      const remote = isRemote(order.address || userText);
       order.remote = remote;
       if(remote){
-        const baseTotal = order.total || calcTotal(order.qty || 4, false).total;
+        const baseTotal = order.qty ? calcTotal(order.qty, false).total : (order.total || calcTotal(4, false).total);
         const newTotal = baseTotal + 50;
         order.total = newTotal;
-        const reply = 'ขออภัยค่า อำเภอ ที่คุณพี่อยู่เป็นพื้นที่ห่างไกล จะ+50.-\n\n' + baseTotal + '+50=' + newTotal + '.-ค่า\nคุณพี่สะดวกไหมจ้ะ';
+        const reply = 'ขออภัยค่า อำเภอ ที่คุณพี่อยู่เป็นพื้นที่ห่างไกล จะ+50.-\n\n' + baseTotal + '+50=' + newTotal + '.-ค่า\nคุณพี่สะดวกไหมจ้ะ🥹🥹';
         order.stage = 'await_payment';
         history.push({ role: 'user', text: userText }, { role: 'model', text: reply }); await saveState(senderId, state); return await sendText(senderId, reply);
       }
