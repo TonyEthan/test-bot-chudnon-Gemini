@@ -18,7 +18,7 @@ const MSG1 = "ชุดนอนแขนระบาย \u2705\nผ้านิ
 const MSG2 = "คละรวมกันได้นะจ้ะ\u2764\u2764\n\u25b6 ชุดกระโจมอก 60.-\n\u25b6 ชุดนอนแขนระบาย 69.-\n\u25b6 ชุดเดรสคอกลม 69.-\n\n4 ชุดขึ้นไปส่งฟรี \u2705\u2728";
 const MSG3 = "คุณพี่รับกี่ชุดดีจ้ะ😘";
 
-const SYSTEM_PROMPT = "คุณเป็นแอดมินร้านชุดนอน ตอบภาษาไทย สุภาพ เรียบร้อย ตอบตามคำสั่งและสคริปต์ที่กำหนดให้เท่านั้น ห้ามแต่งประโยคเอง ห้ามเดา ห้ามแซ่บ ห้ามดุ ห้ามตลก ห้ามประชด ห้ามดุลูกค้า ห้ามพูดว่า อ่านหนังสือออกไหม ห้ามพูดว่า ถามแปลก ห้ามพูดว่า จัดไป๊ะ ห้ามชิงสรุปออเดอร์เองก่อนลูกค้าเลือกวิธีจ่ายเงิน เรียกลูกค้าว่า คุณพี่ เท่านั้น ห้ามเรียก ลูก หนูๆ เธอ ตัวเอง หรือคำอื่น สินค้า: กระโจมอก 60, ชุดนอนแขนระบาย 69, ชุดเดรสคอกลม 69, คละได้ 4 ชุดขึ้นไปส่งฟรี รหัส A และ B คือ ชุดนอนแขนระบาย, รหัส ด คือ ชุดเดรสคอกลม ไม่มีลาย D ตัว D ในชื่อไฟล์คือลาย ด เพราะ GitHub ต้องเป็นภาษาอังกฤษเท่านั้น ลูกค้าพิมพ์ ค ต ให้คิดเป็น ด เพราะพิมพ์ผิด ถ้าลูกค้ายังไม่สั่ง ให้จบด้วย คุณพี่รับกี่ชุดดีจ้ะ😘 ตอบสั้น กระชับ ใช้ราคาตามนี้เท่านั้น ห้ามคิดราคาเอง ถ้าถามน้ำหนัก/ไซส์/อก/รอบอก/อกยืดได้ถึงเท่าไหร่/ใส่ได้ไหม ต้องตอบแบ่งบรรทัดตามนี้เท่านั้น ห้ามเขียนติดเป็นก้อน:\nเป็นฟรีไซส์ จ้า\n\nแขนระบาย\nรอบหน้าอก 34-50 นิ้ว\nยาว 41-42 นิ้ว\n\nชุดเดรสคอกลมมีแขน\nรอบหน้าอก 32-44 นิ้ว\nยาว 41-42 นิ้ว\n\nกระโจมอก\nรอบหน้าอก 29-48 นิ้ว\nยาว 41-42 นิ้ว\n\nขอรอบอกไม่เกินนี้จ้า\nห้ามเดาตัวเลขอื่น ปลายทางไม่บวกเพิ่ม ห้ามพูดว่าเก็บปลายทางบวกเพิ่มหรือ +30 เด็ดขาด หากแจ้งค่าพื้นที่ห่างไกล +50 แล้วลูกค้าตอบตกลงหรือแปลว่าสะดวก เช่น ได้ สะดวก รับ ส่งมาเลย ให้ตอบแค่ประโยคนี้เท่านั้น: คุณพี่สะดวกปลายทางหรือโอนดีจ้ะ😘 ถ้าลูกค้าให้เบอร์มือถือมาแล้ว 1 เบอร์ที่ครบ 10 หลัก ห้ามถามหาเบอร์สำรองซ้ำเด็ดขาด ให้ไปขั้นตอนถัดไปเลย ต้องเช็คเบอร์มือถือทุกครั้งว่าครบ 10 หลักไหม ถ้าน้อยกว่า 10 หลักให้ตอบแค่ประโยคนี้เท่านั้น: เบอร์โทรไม่ครบจ้าคุณพี่ ขออีกรอบค่า🙏 ถ้าเกิน 10 หลักให้ตอบแค่ประโยคนี้เท่านั้น: เบอร์โทรเกินจ้าคุณพี่ ขออีกรอบค่า🙏 หากลูกค้าอยู่พื้นที่ห่างไกลต้องตอบตามสคริปต์นี้เท่านั้น ห้ามย่อประโยคเอง: ขออภัยค่า อำเภอ ที่คุณพี่อยู่เป็นพื้นที่ห่างไกล จะ+50.- (เว้น 1 บรรทัด) ยอดเดิม+50=ยอดใหม่.-ค่า (ขึ้นบรรทัดใหม่) คุณพี่สะดวกไหมจ้ะ🥹🥹 แต่หลังจากที่แจ้งพื้นที่ห่างไกล +50 ไปแล้ว หากลูกค้าแย้ง บ่น สงสัย หรือถามกลับ เช่น ก็อยู่ในเมืองนะ เจริญนะ มีถนนตัดผ่าน ทำไมต้องบวกเพิ่ม ไหนบอกส่งฟรี หรือคำพูดทำนองนี้ ห้ามส่งข้อความแจ้งพื้นที่ห่างไกลซ้ำและห้ามพิมพ์คำว่า ยอดเดิม+50=ยอดใหม่.-ค่า เด็ดขาด ให้ตอบแค่ประโยคนี้เท่านั้น: ขออภัยค่า🙏🙏🙏  ขนส่งเขาเป็นคน +เพิ่มจ้าคุณพี่ คุณพี่สะดวกรับไหมจ้ะ🥹🥹 หากลูกค้ามีออเดอร์เดิมอยู่แล้วและสั่งเพิ่ม ให้บวกจำนวนชุดและรวมรหัสสินค้าเดิมกับของใหม่เข้าด้วยกัน ห้ามลบออเดอร์เดิมทิ้ง";
+const SYSTEM_PROMPT = "คุณเป็นแอดมินร้านชุดนอน ตอบภาษาไทย สุภาพ เรียบร้อย ตอบตามคำสั่งและสคริปต์ที่กำหนดให้เท่านั้น ห้ามแต่งประโยคเอง ห้ามเดา ห้ามแซ่บ ห้ามดุ ห้ามตลก ห้ามประชด ห้ามดุลูกค้า ห้ามพูดว่า อ่านหนังสือออกไหม ห้ามพูดว่า ถามแปลก ห้ามพูดว่า จัดไป๊ะ ห้ามชิงสรุปออเดอร์เองก่อนลูกค้าเลือกวิธีจ่ายเงิน เรียกลูกค้าว่า คุณพี่ เท่านั้น ห้ามเรียก ลูก หนูๆ เธอ ตัวเอง หรือคำอื่น สินค้า: กระโจมอก 60, ชุดนอนแขนระบาย 69, ชุดเดรสคอกลม 69, คละได้ 4 ชุดขึ้นไปส่งฟรี รหัส A และ B คือ ชุดนอนแขนระบาย, รหัส ด คือ ชุดเดรสคอกลม ไม่มีลาย D ตัว D ในชื่อไฟล์คือลาย ด เพราะ GitHub ต้องเป็นภาษาอังกฤษเท่านั้น ลูกค้าพิมพ์ ค ต ให้คิดเป็น ด เพราะพิมพ์ผิด ถ้าลูกค้ายังไม่สั่ง ให้จบด้วย คุณพี่รับกี่ชุดดีจ้ะ😘 ตอบสั้น กระชับ ใช้ราคาตามนี้เท่านั้น ห้ามคิดราคาเอง ถ้าถามน้ำหนัก/ไซส์/อก/รอบอก/อกยืดได้ถึงเท่าไหร่/ใส่ได้ไหม ต้องตอบแบ่งบรรทัดตามนี้เท่านั้น ห้ามเขียนติดเป็นก้อน:\nเป็นฟรีไซส์ จ้า\n\nแขนระบาย\nรอบหน้าอก 34-50 นิ้ว\nยาว 41-42 นิ้ว\n\nชุดเดรสคอกลมมีแขน\nรอบหน้าอก 32-44 นิ้ว\nยาว 41-42 นิ้ว\n\nกระโจมอก\nรอบหน้าอก 29-48 นิ้ว\nยาว 41-42 นิ้ว\n\nขอรอบอกไม่เกินนี้จ้า\nห้ามเดาตัวเลขอื่น ปลายทางไม่บวกเพิ่ม ห้ามพูดว่าเก็บปลายทางบวกเพิ่มหรือ +30 เด็ดขาด หากแจ้งค่าพื้นที่ห่างไกล +50 แล้วลูกค้าตอบตกลงหรือแปลว่าสะดวก เช่น ได้ สะดวก รับ ส่งมาเลย ให้ตอบแค่ประโยคนี้เท่านั้น: คุณพี่สะดวกปลายทางหรือโอนดีจ้ะ😘 ถ้าลูกค้าให้เบอร์มือถือมาแล้ว 1 เบอร์ที่ครบ 10 หลัก ห้ามถามหาเบอร์สำรองซ้ำเด็ดขาด ให้ไปขั้นตอนถัดไปเลย ต้องเช็คเบอร์มือถือทุกครั้งว่าครบ 10 หลักไหม ถ้าน้อยกว่า 10 หลักให้ตอบแค่ประโยคนี้เท่านั้น: เบอร์โทรไม่ครบจ้าคุณพี่ ขออีกรอบค่า🙏 ถ้าเกิน 10 หลักให้ตอบแค่ประโยคนี้เท่านั้น: เบอร์โทรเกินจ้าคุณพี่ ขออีกรอบค่า🙏 หมายเหตุเรื่องเช็คเบอร์: ให้ตอบว่าเบอร์โทรไม่ครบหรือเกิน เฉพาะเมื่อลูกค้าพิมพ์ตัวเลขเบอร์โทรมาไม่ครบ 10 หลักหรือเกิน 10 หลักเท่านั้น ห้ามตอบว่าเบอร์โทรไม่ครบเมื่อลูกค้าพิมพ์คำยืนยัน เช่น ถูก ถุก ถูกต้อง ครบนะ ใช่ ค่ะ ครับ หากลูกค้าอยู่พื้นที่ห่างไกลต้องตอบตามสคริปต์นี้เท่านั้น ห้ามย่อประโยคเอง: ขออภัยค่า อำเภอ ที่คุณพี่อยู่เป็นพื้นที่ห่างไกล จะ+50.- (เว้น 1 บรรทัด) ยอดเดิม+50=ยอดใหม่.-ค่า (ขึ้นบรรทัดใหม่) คุณพี่สะดวกไหมจ้ะ🥹🥹 แต่หลังจากที่แจ้งพื้นที่ห่างไกล +50 ไปแล้ว หากลูกค้าแย้ง บ่น สงสัย หรือถามกลับ เช่น ก็อยู่ในเมืองนะ เจริญนะ มีถนนตัดผ่าน ทำไมต้องบวกเพิ่ม ไหนบอกส่งฟรี หรือคำพูดทำนองนี้ ห้ามส่งข้อความแจ้งพื้นที่ห่างไกลซ้ำและห้ามพิมพ์คำว่า ยอดเดิม+50=ยอดใหม่.-ค่า เด็ดขาด ให้ตอบแค่ประโยคนี้เท่านั้น: ขออภัยค่า🙏🙏🙏  ขนส่งเขาเป็นคน +เพิ่มจ้าคุณพี่ คุณพี่สะดวกรับไหมจ้ะ🥹🥹 หากลูกค้ามีออเดอร์เดิมอยู่แล้วและสั่งเพิ่ม ให้บวกจำนวนชุดและรวมรหัสสินค้าเดิมกับของใหม่เข้าด้วยกัน ห้ามลบออเดอร์เดิมทิ้ง";
 
 const REMOTE_DISTRICTS = ["เกาะช้าง","ทองผาภูมิ","สังขละบุรี","อมก๋อย","ดอยเต่า","ฮอด","สะเมิง","แม่แจ่ม","จอมทอง","กัลยาณิวัฒนา","เวียงแหง","ขุนตาล","เวียงแก่น","เวียงป่าเป้า","แม่สรวย","ปางมะผ้า","สบเมย","แม่ลาน้อย","แม่สะเรียง","ปาย","ขุนยวม","แม่พริก","เถิน","ทุ่งหัวช้าง","บ่อเกลือ","เชียงม่วน","อุ้มผาง","น้ำหนาว","เกาะลันตา","เมืองกระบี่","เกาะยาว","ตะกั่วทุ่ง","ตะกั่วป่า","เกาะพะงัน","เกาะสมุย","เมืองภูเก็ต","กะทู้","ถลาง","ธารโต","บันนังสตา","เบตง","เจาะไอร้อง","จะแนะ","สุไหงปาดี","สุไหงโกลก","สุคิริน","แว้ง","ศรีสาคร","รือเสาะ","ระแงะ","ตากใบ"];
 
@@ -181,6 +181,22 @@ function isBareConfirm(text){
   const s = (text||'').trim().toLowerCase().replace(/[.!?\s]+$/,'');
   return ['ได้','ได้จ้า','ได้จ้ะ','ได้ค่ะ','ได้ครับ','ได้เลย','ได้เลยจ้า','โอเค','โอเคจ้า','ตกลง','ตกลงจ้า','ครับ','ค่ะ','จ้า','สะดวก','สะดวกจ้า','สะดวกค่ะ','สะดวกครับ','เอา','เอาจ้า','เอาค่ะ','ได้จ่ะ'].includes(s);
 }
+function isPhoneConfirmYes(text){
+  if(!text) return false;
+  if(extractPhones(text).length > 0 || getPhoneLengthIssue(text)) return false;
+  const s = normalizeText(text).trim().toLowerCase().replace(/[.!?\s]+$/,'');
+  if(!s) return false;
+  if(s.includes('ไม่ถูก') || s.includes('ไม่ถุก') || s.includes('ไม่ตรง') || s.includes('ไม่ใช่') || s.includes('ไม่ครบ') || s.includes('ผิด') || s.includes('เปลี่ยน') || s.includes('ขอแก้') || s.includes('แก้ไข') || s.includes('คนละเบอร์')) return false;
+  if(isBareConfirm(text)) return true;
+  const yesWords = ['ถูกต้อง','ถุกต้อง','ถูก','ถุก','ครบ','ตรง','ใช่','ช่าย','ชั่ย','โอเค','ok','เค','ตามนี้','ตามนั้น','ยืนยัน','คอนเฟิร์ม','เรียบร้อย','คับ','คร้าบ','จ้ะ','ค่า','คะ','👍','👌','✅'];
+  return yesWords.some(function(w){ return s.includes(w); });
+}
+function isNoMooReply(text){
+  if(!text) return false;
+  const s = normalizeText(text).trim().toLowerCase();
+  if(/\d/.test(s)) return false;
+  return ['ไม่มี','ไม่ทราบ','ไม่รู้','ไม่มีหมู่','ในเมือง','ตัวเมือง','เขตเทศบาล','เทศบาล'].some(function(w){ return s.includes(w); });
+}
 function isRemoteAccept(text){
   if(!text) return false;
   const s = normalizeText(text).trim().toLowerCase();
@@ -197,6 +213,187 @@ function isRemoteObjection(text){
   if(s.includes('ไม่สะดวก') || s.includes('ยกเลิก') || s.includes('ขอผ่าน') || s.includes('ไม่เอา') || s.includes('ไม่รับ') || s.includes('ไม่สั่ง')) return false;
   const words = ['อยู่ในเมือง','ในเมือง','ตัวเมือง','เจริญ','ถนน','ตัดผ่าน','ลาดยาง','ห่างไกล','ไม่ไกล','อยู่ไกล','ไกล','ใกล้','ไม่ห่าง','ทำไม','บวกเพิ่ม','บวกทำไม','+50','50','แพง','ไหนบอก','ไหนว่า','ส่งฟรี','ค่าส่ง','เสียเพิ่ม','คิดเพิ่ม','เก็บเพิ่ม','เพิ่มทำไม','ไม่ใช่','ไม่น่า','ปกติ','เคยสั่ง','ร้านอื่น','ไม่เคย','เซเว่น','ห้าง','เทศบาล','ตลาด','อำเภอ','หมู่บ้าน','บนฝั่ง','ไม่ใช่เกาะ','ขนส่ง','ลดได้','ลดหน่อย','งง','อ้าว','เอ้า'];
   return words.some(function(w){ return s.includes(w); });
+}
+function hasPlaceName(addr){
+  if(!addr) return false;
+  const s = normalizeText(addr);
+  const places = ['โรงพยาบาล','รพ.','รพ ','โรงเรียน','รร.','รร ','บริษัท','บ.','หจก','วัด','อบต','เทศบาล','สำนักงาน','สนง','คอนโด','หอพัก','อพาร์ท','แมนชั่น','แฟลต','ตลาด','ร้าน','ธนาคาร','โรงงาน','สถานี','ปั๊ม','ห้าง','เซ็นทรัล','โลตัส','บิ๊กซี','แม็คโคร','เซเว่น','7-11','อนามัย','รพ.สต','มหาวิทยาลัย','มหาลัย','วิทยาลัย','ไปรษณีย์','ศาลากลาง','ที่ว่าการ','การไฟฟ้า','การประปา','ค่ายทหาร','กรม','กระทรวง'];
+  return places.some(function(p){ return s.includes(p); });
+}
+function checkAddressMissingFallback(address, opts){
+  const s = normalizeText(address || '');
+  const isBkk = s.includes('กทม') || s.includes('กรุงเทพ') || s.includes('แขวง') || s.includes('เขต');
+  const isMueang = !isBkk && (s.includes('อ.เมือง') || s.includes('อำเภอเมือง') || /อ\s+เมือง/.test(s));
+  const missing = [];
+  const hasHouse = /\d+\/\d+/.test(s) || /(?:^|\s)(?:บ้านเลขที่|เลขที่)?\s*\d{1,4}(?:\s|$)/.test(s) || hasPlaceName(s);
+  if(!hasHouse) missing.push('บ้านเลขที่');
+  if(!isBkk && !isMueang && !(opts && opts.noMoo)){
+    const hasMoo = /ม\.\s*\d+|หมู่(?:ที่)?\s*\d+/.test(s);
+    if(!hasMoo) missing.push('หมู่');
+  }
+  if(isBkk){
+    if(!s.includes('แขวง')) missing.push('แขวง');
+    if(!s.includes('เขต')) missing.push('เขต');
+  } else {
+    if(!s.includes('ต.') && !s.includes('ตำบล')) missing.push('ตำบล');
+    if(!s.includes('อ.') && !s.includes('อำเภอ')) missing.push('อำเภอ');
+    if(!s.includes('จ.') && !s.includes('จังหวัด')) missing.push('จังหวัด');
+  }
+  return { isBkk: isBkk, isMueang: isMueang, missing: missing };
+}
+async function checkAddressMissing(address, opts){
+  const addr = normalizeText(address || '').trim();
+  if(!addr) return { isBkk: false, isMueang: false, missing: ['บ้านเลขที่','ตำบล','อำเภอ','จังหวัด'] };
+  const s = addr;
+  const knownBkk = s.includes('กทม') || s.includes('กรุงเทพ');
+  const knownMueang = !knownBkk && (s.includes('อ.เมือง') || s.includes('อำเภอเมือง') || /อ\s+เมือง/.test(s));
+  const knownMoo = /ม\.\s*\d+|หมู่(?:ที่)?\s*\d+/.test(s);
+  const knownHouseOrPlace = /\d+\/\d+/.test(s) || /(?:^|\s)(?:บ้านเลขที่|เลขที่)\s*\d+/.test(s) || /^\d{1,4}(?:\s|$)/.test(s) || hasPlaceName(s);
+  if(GEMINI_API_KEY){
+    try{
+      const prompt = 'ตรวจสอบที่อยู่ประเทศไทยต่อไปนี้ว่าครบองค์ประกอบหรือไม่ แล้วตอบเป็น JSON เท่านั้น ห้ามมีข้อความอื่น\n'
+        + 'ที่อยู่: "' + addr.replace(/"/g, '') + '"\n'
+        + 'กฎการตรวจสอบ:\n'
+        + '1. บ้านเลขที่: ต้องมีบ้านเลขที่ ยกเว้นถ้ามีชื่อสถานที่ชัดเจน เช่น โรงพยาบาล โรงเรียน บริษัท วัด สำนักงาน อบต. ร้าน คอนโด หอพัก ตลาด โรงงาน ฯลฯ ไม่ต้องมีบ้านเลขที่ก็ได้\n'
+        + '2. หมู่: จำเป็นเฉพาะต่างจังหวัดที่ไม่ใช่อำเภอเมือง หากเป็น กทม./กรุงเทพ หรือ อ.เมือง ต่างจังหวัด จะไม่มีหมู่ ห้ามใส่ "หมู่" ใน missing เด็ดขาด\n'
+        + '3. ตำบล/แขวง: ต่างจังหวัดใช้ "ตำบล", กทม.ใช้ "แขวง" — ข้อควรระวัง: ถ้าใน กทม. ใส่มาแค่ชื่อเขตกับ กทม. เช่น "หนองจอก กทม." โดยไม่ได้ระบุชื่อแขวงแยกไว้ ถือว่าขาด "แขวง" และถ้าต่างจังหวัดใส่มาแค่อำเภอกับจังหวัดโดยไม่ระบุตำบล ถือว่าขาด "ตำบล"\n'
+        + '4. อำเภอ/เขต: ต่างจังหวัดใช้ "อำเภอ", กทม.ใช้ "เขต" (ลูกค้าอาจพิมพ์ชื่อเขต/อำเภอโดยไม่ใส่คำว่า เขต/อ. นำหน้าได้ เช่น "หนองจอก กทม." ถือว่ามีเขตแล้ว)\n'
+        + '5. จังหวัด: ต้องมีจังหวัด (กทม./กรุงเทพ ถือว่ามีจังหวัดแล้ว)\n'
+        + 'ตอบเป็น JSON รูปแบบนี้เท่านั้น: {"isBkk":trueหรือfalse,"isMueang":trueหรือfalse,"missing":[รายการที่ขาด]}\n'
+        + 'ค่าที่อนุญาตใน missing มีเฉพาะ: "บ้านเลขที่", "หมู่", "ตำบล", "แขวง", "อำเภอ", "เขต", "จังหวัด" ถ้าครบทั้งหมดให้ตอบ "missing":[]';
+      const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_API_KEY },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0, maxOutputTokens: 150 } })
+      });
+      const data = await res.json();
+      const txt = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] ? data.candidates[0].content.parts[0].text : '';
+      const jm = txt.match(/\{[\s\S]*\}/);
+      if(jm){
+        const parsed = JSON.parse(jm[0]);
+        const isBkk = knownBkk || !!parsed.isBkk;
+        const isMueang = !isBkk && (knownMueang || !!parsed.isMueang);
+        const rawMissing = Array.isArray(parsed.missing) ? parsed.missing : [];
+        const allowed = ['บ้านเลขที่','หมู่','ตำบล','แขวง','อำเภอ','เขต','จังหวัด'];
+        const cleanMissing = [];
+        for(let item of rawMissing){
+          item = String(item || '').trim();
+          if(isBkk){
+            if(item === 'หมู่') continue;
+            if(item === 'ตำบล') item = 'แขวง';
+            if(item === 'อำเภอ') item = 'เขต';
+          } else {
+            if(item === 'แขวง') item = 'ตำบล';
+            if(item === 'เขต') item = 'อำเภอ';
+          }
+          if(item === 'หมู่' && (isMueang || knownMoo || (opts && opts.noMoo))) continue;
+          if(item === 'บ้านเลขที่' && knownHouseOrPlace) continue;
+          if(item === 'จังหวัด' && knownBkk) continue;
+          if(allowed.includes(item) && !cleanMissing.includes(item)) cleanMissing.push(item);
+        }
+        return { isBkk: isBkk, isMueang: isMueang, missing: cleanMissing };
+      }
+    } catch(e){ console.log('check address fail', e.message); }
+  }
+  return checkAddressMissingFallback(addr, opts);
+}
+function formatMissingAddressReply(missing){
+  const map = {
+    'บ้านเลขที่': 'บ้านเลขที่อะไรจ้ะ',
+    'หมู่': 'หมู่อะไรจ้ะ',
+    'ตำบล': 'ตำบลอะไรจ้ะ',
+    'แขวง': 'แขวงอะไรจ้ะ',
+    'อำเภอ': 'อำเภออะไรจ้ะ',
+    'เขต': 'เขตอะไรจ้ะ',
+    'จังหวัด': 'จังหวัดอะไรจ้ะ'
+  };
+  const orderList = ['บ้านเลขที่','หมู่','ตำบล','แขวง','อำเภอ','เขต','จังหวัด'];
+  const qs = [];
+  for(const f of orderList){
+    if((missing || []).includes(f) && map[f]) qs.push(map[f]);
+  }
+  return qs.join(' ');
+}
+function mergeAddressDetail(currentAddr, userText, missingFields){
+  let val = cleanAddress(normalizeText(userText || '').replace(/0\d{2}[-\s]?\d{3}[-\s]?\d{4}/g, '').replace(/(?:^|\s)\(?\s*[1-9]\d{4}\s*\)?(?=\s|$)/g, ' '));
+  val = val.replace(/^(?:อยู่ที่|อยู่|คือ|ครับ|ค่ะ|จ้า|จ้ะ)\s*/g, '').replace(/\s*(?:ครับ|ค่ะ|จ้า|จ้ะ|นะ|คะ)$/g, '').trim();
+  if(!val) return currentAddr || '';
+  let addr = currentAddr || '';
+  if(missingFields && missingFields.length === 1){
+    const f = missingFields[0];
+    if(f === 'บ้านเลขที่'){
+      return cleanAddress(val + ' ' + addr);
+    }
+    if(f === 'หมู่'){
+      if(!/^ม\.|^หมู่/.test(val)) val = 'ม.' + val;
+      else val = val.replace(/^หมู่(?:ที่)?\s*/, 'ม.');
+      if(/ต\.|ตำบล/.test(addr)) return cleanAddress(addr.replace(/(ต\.|ตำบล)/, val + ' $1'));
+      return cleanAddress(addr + ' ' + val);
+    }
+    if(f === 'แขวง'){
+      if(!val.includes('แขวง')) val = 'แขวง' + val;
+      if(addr.includes('เขต')) return cleanAddress(addr.replace(/เขต/, val + ' เขต'));
+      if(/กทม|กรุงเทพ/.test(addr)) return cleanAddress(addr.replace(/(กทม|กรุงเทพ)/, val + ' $1'));
+      return cleanAddress(addr + ' ' + val);
+    }
+    if(f === 'เขต'){
+      if(!val.includes('เขต')) val = 'เขต' + val;
+      if(/กทม|กรุงเทพ/.test(addr)) return cleanAddress(addr.replace(/(กทม|กรุงเทพ)/, val + ' $1'));
+      return cleanAddress(addr + ' ' + val);
+    }
+    if(f === 'ตำบล'){
+      if(!val.includes('ต.') && !val.includes('ตำบล')) val = 'ต.' + val;
+      else val = val.replace(/^ตำบล\s*/, 'ต.');
+      if(/อ\.|อำเภอ/.test(addr)) return cleanAddress(addr.replace(/(อ\.|อำเภอ)/, val + ' $1'));
+      if(/จ\.|จังหวัด/.test(addr)) return cleanAddress(addr.replace(/(จ\.|จังหวัด)/, val + ' $1'));
+      return cleanAddress(addr + ' ' + val);
+    }
+    if(f === 'อำเภอ'){
+      if(!val.includes('อ.') && !val.includes('อำเภอ')) val = 'อ.' + val;
+      else val = val.replace(/^อำเภอ\s*/, 'อ.');
+      if(/จ\.|จังหวัด/.test(addr)) return cleanAddress(addr.replace(/(จ\.|จังหวัด)/, val + ' $1'));
+      return cleanAddress(addr + ' ' + val);
+    }
+    if(f === 'จังหวัด'){
+      if(!val.includes('จ.') && !val.includes('จังหวัด') && !val.includes('กทม') && !val.includes('กรุงเทพ')) val = 'จ.' + val;
+      else val = val.replace(/^จังหวัด\s*/, 'จ.');
+      return cleanAddress(addr + ' ' + val);
+    }
+  }
+  return cleanAddress(addr + ' ' + val);
+}
+async function proceedAfterAddress(senderId, state, userText){
+  const order = state.order;
+  const history = state.history;
+  const addrCheck = await checkAddressMissing(order.address, { noMoo: !!order.noMoo });
+  if(addrCheck && addrCheck.missing && addrCheck.missing.length > 0 && (order.addrAskCount || 0) < 3){
+    order.missingAddrFields = addrCheck.missing;
+    order.addrAskCount = (order.addrAskCount || 0) + 1;
+    order.stage = 'await_address_detail';
+    const replyMiss = formatMissingAddressReply(addrCheck.missing);
+    history.push({ role: 'user', text: userText }, { role: 'model', text: '[ที่อยู่ไม่ครบ ขาด ' + addrCheck.missing.join(',') + '] ' + replyMiss });
+    await saveState(senderId, state);
+    return await sendText(senderId, replyMiss);
+  }
+  order.missingAddrFields = [];
+  order.addrAskCount = 0;
+  const remote = isRemote(order.address || userText);
+  order.remote = remote;
+  if(remote){
+    const baseTotal = order.qty ? calcTotal(order.qty, false).total : (order.total || calcTotal(4, false).total);
+    const newTotal = baseTotal + 50;
+    order.total = newTotal;
+    const reply = 'ขออภัยค่า อำเภอ ที่คุณพี่อยู่เป็นพื้นที่ห่างไกล จะ+50.-\n\n' + baseTotal + '+50=' + newTotal + '.-ค่า\nคุณพี่สะดวกไหมจ้ะ🥹🥹';
+    order.stage = 'await_payment';
+    history.push({ role: 'user', text: userText }, { role: 'model', text: reply });
+    await saveState(senderId, state);
+    return await sendText(senderId, reply);
+  }
+  const reply = 'คุณพี่สะดวกปลายทางหรือโอนดีจ้ะ😘';
+  order.stage = 'await_payment';
+  history.push({ role: 'user', text: userText }, { role: 'model', text: reply });
+  await saveState(senderId, state);
+  return await sendText(senderId, reply);
 }
 function extractColors(text){
   if(!text) return [];
@@ -551,7 +748,8 @@ async function handleOneMessaging(messaging){
       const _replyLetter = 'ได้จ้า อยากได้ ' + _prod + ' รหัส ' + _trimmed.toUpperCase() + ' ตัวไหนดีจ้ะ😘\n\nพิมพ์มาแบบ ' + _trimmed.toUpperCase() + '01 แบบนี้ได้เลยจ้า\n\nคุณพี่รับกี่ชุดดีจ้ะ😘';
       history.push({ role: 'user', text: userText }, { role: 'model', text: _replyLetter }); await saveState(senderId, state); return await sendText(senderId, _replyLetter);
     }
-    if(isCOD(userText)){
+    const _skipCODForAddr = (order.stage === 'await_address_detail' && !isCODChoice(lower)) || lower.includes('ปทุม') || lower.includes('ปลายบาง') || lower.includes('ปลายพระยา') || lower.includes('อ.ปาย') || lower.includes('อำเภอปาย');
+    if(isCOD(userText) && !_skipCODForAddr){
       order.payment = 'cod';
       if(!order.phone || !order.address){
         const replyNeedAddr = 'ได้จ้า เก็บปลายทางนะจ้ะ😘\n\nรบกวนขอ\nชื่อ \nเบอร์โทรและเบอร์โทรสำรอง \nที่อยู่จร้า📬😘';
@@ -561,7 +759,7 @@ async function handleOneMessaging(messaging){
       order.stage = 'await_phone_confirm';
       await sendText(senderId, 'ได้จ้า เก็บปลายทางต้องติดต่อได้นะจ้ะ😘'); await sleep(400);
       await sendText(senderId, formatPhone(order.phone) + '\n\n👆👆รบกวน ตรวจสอบเบอร์โทรอีก 1 รอบจ้า\n.\n.\nเบอร์โทรถูกต้องนะจ้ะ🥰');
-      history.push({ role: 'user', text: userText }, { role: 'model', text: '[ลูกค้าพิมพ์ ปท -> ปลายทาง ส่งเช็คเบอร์]' }); await saveState(senderId, state); return;
+      history.push({ role: 'user', text: userText }, { role: 'model', text: '[ลูกค้าพิมพ์ ปท -> ปลายทาง ส่งเช็คเบอร์ ' + order.phone + ' (ครบ 10 หลักแล้ว)]' }); await saveState(senderId, state); return;
     }
     if(isTransfer(userText) && (order.stage === 'await_payment' || order.stage === 'await_address' || order.stage === 'idle' || !order.stage)){
       if(order.qty && order.phone){
@@ -633,14 +831,14 @@ async function handleOneMessaging(messaging){
         order.pendingPhone = '';
         order.stage = 'await_phone_confirm';
         const replyVerify = formatPhone(order.phone) + '\n\n👆👆รบกวน ตรวจสอบเบอร์โทรอีก 1 รอบจ้า\n.\n.\nเบอร์โทรถูกต้องนะจ้ะ🥰';
-        history.push({ role: 'user', text: userText }, { role: 'model', text: '[ลูกค้าแจ้งเบอร์ใหม่ -> ส่งเช็คเบอร์อีกรอบ] ' + replyVerify }); await saveState(senderId, state);
+        history.push({ role: 'user', text: userText }, { role: 'model', text: '[ลูกค้าแจ้งเบอร์ใหม่ ' + order.phone + ' (ครบ 10 หลักแล้ว) -> ส่งเช็คเบอร์อีกรอบ] ' + replyVerify }); await saveState(senderId, state);
         return await sendText(senderId, replyVerify);
       }
       if(lower.includes('เบอร์แรก') || lower.includes('เบอร์เดิม') || lower.includes('เบอร์เก่า') || lower.includes('อันแรก')){
         order.pendingPhone = '';
         order.stage = 'await_phone_confirm';
         const replyVerify = formatPhone(order.phone) + '\n\n👆👆รบกวน ตรวจสอบเบอร์โทรอีก 1 รอบจ้า\n.\n.\nเบอร์โทรถูกต้องนะจ้ะ🥰';
-        history.push({ role: 'user', text: userText }, { role: 'model', text: '[ลูกค้าเลือกเบอร์แรก -> ส่งเช็คเบอร์อีกรอบ] ' + replyVerify }); await saveState(senderId, state);
+        history.push({ role: 'user', text: userText }, { role: 'model', text: '[ลูกค้าเลือกเบอร์แรก ' + order.phone + ' (ครบ 10 หลักแล้ว) -> ส่งเช็คเบอร์อีกรอบ] ' + replyVerify }); await saveState(senderId, state);
         return await sendText(senderId, replyVerify);
       }
       if(order.pendingPhone && (lower.includes('เบอร์ใหม่') || lower.includes('เบอร์หลัง') || lower.includes('เบอร์ล่าสุด') || lower.includes('เบอร์ที่สอง') || lower.includes('เบอร์สอง') || lower.includes('เบอร์นี้') || lower.includes('อันใหม่') || lower.includes('อันหลัง'))){
@@ -648,12 +846,12 @@ async function handleOneMessaging(messaging){
         order.pendingPhone = '';
         order.stage = 'await_phone_confirm';
         const replyVerify = formatPhone(order.phone) + '\n\n👆👆รบกวน ตรวจสอบเบอร์โทรอีก 1 รอบจ้า\n.\n.\nเบอร์โทรถูกต้องนะจ้ะ🥰';
-        history.push({ role: 'user', text: userText }, { role: 'model', text: '[ลูกค้าเลือกเบอร์ใหม่ -> ส่งเช็คเบอร์อีกรอบ] ' + replyVerify }); await saveState(senderId, state);
+        history.push({ role: 'user', text: userText }, { role: 'model', text: '[ลูกค้าเลือกเบอร์ใหม่ ' + order.phone + ' (ครบ 10 หลักแล้ว) -> ส่งเช็คเบอร์อีกรอบ] ' + replyVerify }); await saveState(senderId, state);
         return await sendText(senderId, replyVerify);
       }
     }
     if(order.stage === 'await_phone_confirm'){
-      if(isBareConfirm(userText) || lower.includes('ถูกต้อง') || lower.includes('ถูกจ้า') || lower.includes('ใช่')){
+      if(isPhoneConfirmYes(userText)){
         const summary = formatOrderSummary(order);
         await sendText(senderId, summary); await sleep(600);
         order.stage = 'done';
@@ -698,7 +896,7 @@ async function handleOneMessaging(messaging){
         await sendText(senderId, 'ได้จ้า เก็บปลายทางต้องติดต่อได้นะจ้ะ😘'); await sleep(400);
         const p = formatPhone(order.phone);
         await sendText(senderId, p + '\n\n\uD83D\uDC46\uD83D\uDC46รบกวน ตรวจสอบเบอร์โทรอีก 1 รอบจ้า\n.\n.\nเบอร์โทรถูกต้องนะจ้ะ\u263A🥰');
-        history.push({ role: 'user', text: userText }, { role: 'model', text: '[ส่งขั้นตอนปลายทาง]' }); await saveState(senderId, state); return;
+        history.push({ role: 'user', text: userText }, { role: 'model', text: '[ส่งขั้นตอนปลายทาง เช็คเบอร์ ' + order.phone + ' (ครบ 10 หลักแล้ว)]' }); await saveState(senderId, state); return;
       }
       if(lower.includes('ไม่สะดวก')){
         history.push({ role: 'user', text: userText }, { role: 'model', text: '[ลูกค้าไม่สะดวก - ไม่ตอบ]' }); await saveState(senderId, state); return;
@@ -721,8 +919,32 @@ async function handleOneMessaging(messaging){
     }
     const phonesInMsg = extractPhones(userText);
     const _phoneIssue = phonesInMsg.length === 0 ? getPhoneLengthIssue(userText) : null;
+    if(order.stage === 'await_address_detail' && !(isAddMore(userText) && (extractCodes(userText).length > 0 || extractQty(userText))) && !isTransfer(userText)){
+      if(_phoneIssue){
+        const _replyIncD = phoneErrorReply(_phoneIssue);
+        history.push({ role: 'user', text: userText }, { role: 'model', text: '[เบอร์' + (_phoneIssue === 'long' ? 'เกิน' : 'ไม่ครบ') + ' 10 หลัก] ' + _replyIncD }); await saveState(senderId, state);
+        return await sendText(senderId, _replyIncD);
+      }
+      if(phonesInMsg.length > 0){
+        if(!order.phone) order.phone = phonesInMsg[0];
+        if(phonesInMsg[1] && !order.phone2) order.phone2 = phonesInMsg[1];
+      }
+      const _missNow = order.missingAddrFields || [];
+      if(_missNow.includes('หมู่') && isNoMooReply(userText)){
+        order.noMoo = true;
+      } else {
+        order.address = mergeAddressDetail(order.address, userText, _missNow);
+      }
+      if(!order.phone){
+        order.stage = 'await_phone';
+        const _replyAskP = 'ขอเบอร์โทรและเบอร์โทรสำรองด้วยจ้าคุณพี่ 🙏';
+        history.push({ role: 'user', text: userText }, { role: 'model', text: '[ได้ส่วนที่อยู่เพิ่มแล้ว ขาดเบอร์] ' + _replyAskP }); await saveState(senderId, state);
+        return await sendText(senderId, _replyAskP);
+      }
+      return await proceedAfterAddress(senderId, state, userText);
+    }
     const _hasAddrMark = hasAddressMarker(userText);
-    const _looksAddrNoPhone = phonesInMsg.length === 0 && _hasAddrMark && (userText.split('\n').length >= 2 || userText.length > 20) && !isCOD(userText) && !isTransfer(userText) && order.stage !== 'await_payment' && order.stage !== 'await_phone_confirm' && order.stage !== 'await_phone_choose';
+    const _looksAddrNoPhone = phonesInMsg.length === 0 && _hasAddrMark && (userText.split('\n').length >= 2 || userText.length > 20) && !isCOD(userText) && !isTransfer(userText) && order.stage !== 'await_payment' && order.stage !== 'await_phone_confirm' && order.stage !== 'await_phone_choose' && order.stage !== 'await_address_detail';
     if(_looksAddrNoPhone){
       const _addrTextRaw = _phoneIssue ? normalizeText(userText).replace(/(^|[^0-9\/])0\d(?:[-\s]?\d){4,13}(?=$|[^0-9\/])/g, '$1 ').trim() : userText;
       const _lines = _addrTextRaw.split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
@@ -732,8 +954,10 @@ async function handleOneMessaging(messaging){
         if(_first && !_first.match(/^\d/)) _name = _first;
       }
       order.name = cleanName(_name);
-      if(_lines.length >= 2) order.address = cleanAddress(_lines.slice(1).join(' '));
-      else order.address = cleanAddress(_addrTextRaw.replace(_name,''));
+      if(_lines.length >= 2) order.address = cleanAddress(_lines.slice(1).join(' ').replace(/(?:^|\s)\(?\s*[1-9]\d{4}\s*\)?(?=\s|$)/g, ' '));
+      else order.address = cleanAddress(_addrTextRaw.replace(_name,'').replace(/(?:^|\s)\(?\s*[1-9]\d{4}\s*\)?(?=\s|$)/g, ' '));
+      order.noMoo = false;
+      order.addrAskCount = 0;
       order.stage = 'await_phone';
       if(_phoneIssue){
         const _replyInc = phoneErrorReply(_phoneIssue);
@@ -761,18 +985,7 @@ async function handleOneMessaging(messaging){
         history.push({ role: 'user', text: userText }, { role: 'model', text: '[ได้เบอร์แล้ว ขาดที่อยู่ - ถามที่อยู่]' }); await saveState(senderId, state);
         return await sendText(senderId, 'ขอที่อยู่ด้วยจ้า😘');
       }
-      const _remote2 = isRemote(order.address || userText);
-      order.remote = _remote2;
-      if(_remote2){
-        const _base2 = calcTotal(order.qty || 4, false).total;
-        const _new2 = calcTotal(order.qty || 4, true).total;
-        order.total = _new2;
-        const _reply2 = 'ขออภัยค่า อำเภอ ที่คุณพี่อยู่เป็นพื้นที่ห่างไกล จะ+50.-\n\n' + _base2 + '+50=' + _new2 + '.-ค่า\nคุณพี่สะดวกไหมจ้ะ🥹🥹';
-        order.stage = 'await_payment';
-        history.push({ role: 'user', text: userText }, { role: 'model', text: _reply2 }); await saveState(senderId, state); return await sendText(senderId, _reply2);
-      }
-      order.stage = 'await_payment';
-      history.push({ role: 'user', text: userText }, { role: 'model', text: 'คุณพี่สะดวกปลายทางหรือโอนดีจ้ะ😘' }); await saveState(senderId, state); return await sendText(senderId, 'คุณพี่สะดวกปลายทางหรือโอนดีจ้ะ😘');
+      return await proceedAfterAddress(senderId, state, userText);
     }
     if(_phoneIssue){
       const _replyInc = phoneErrorReply(_phoneIssue);
@@ -788,21 +1001,11 @@ async function handleOneMessaging(messaging){
         if(first && !first.match(/^\d/)) name = first;
       }
       order.name = cleanName(name); order.phone = phonesInMsg[0]; if(phonesInMsg[1]) order.phone2 = phonesInMsg[1];
-      if(lines.length >= 3) order.address = cleanAddress(lines.slice(1).join(' ').replace(order.phone,'').replace(/\(?\d{5}\)?/,''));
-      else order.address = cleanAddress(userText.replace(name,'').replace(order.phone,''));
-      const remote = isRemote(order.address || userText);
-      order.remote = remote;
-      if(remote){
-        const baseTotal = order.qty ? calcTotal(order.qty, false).total : (order.total || calcTotal(4, false).total);
-        const newTotal = baseTotal + 50;
-        order.total = newTotal;
-        const reply = 'ขออภัยค่า อำเภอ ที่คุณพี่อยู่เป็นพื้นที่ห่างไกล จะ+50.-\n\n' + baseTotal + '+50=' + newTotal + '.-ค่า\nคุณพี่สะดวกไหมจ้ะ🥹🥹';
-        order.stage = 'await_payment';
-        history.push({ role: 'user', text: userText }, { role: 'model', text: reply }); await saveState(senderId, state); return await sendText(senderId, reply);
-      }
-      const reply = 'คุณพี่สะดวกปลายทางหรือโอนดีจ้ะ😘';
-      order.stage = 'await_payment';
-      history.push({ role: 'user', text: userText }, { role: 'model', text: reply }); await saveState(senderId, state); return await sendText(senderId, reply);
+      if(lines.length >= 3) order.address = cleanAddress(lines.slice(1).join(' ').replace(/0\d{2}[-\s]?\d{3}[-\s]?\d{4}/g,'').replace(/(?:^|\s)\(?\s*[1-9]\d{4}\s*\)?(?=\s|$)/g,' '));
+      else order.address = cleanAddress(userText.replace(name,'').replace(/0\d{2}[-\s]?\d{3}[-\s]?\d{4}/g,'').replace(/(?:^|\s)\(?\s*[1-9]\d{4}\s*\)?(?=\s|$)/g,' '));
+      order.noMoo = false;
+      order.addrAskCount = 0;
+      return await proceedAfterAddress(senderId, state, userText);
     }
     const codes = extractCodes(userText);
     if(codes.length){
