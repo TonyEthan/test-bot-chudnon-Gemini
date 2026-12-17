@@ -18,7 +18,7 @@ const MSG1 = "ชุดนอนแขนระบาย \u2705\nผ้านิ
 const MSG2 = "คละรวมกันได้นะจ้ะ\u2764\u2764\n\u25b6 ชุดกระโจมอก 60.-\n\u25b6 ชุดนอนแขนระบาย 69.-\n\u25b6 ชุดเดรสคอกลม 69.-\n\n4 ชุดขึ้นไปส่งฟรี \u2705\u2728";
 const MSG3 = "คุณพี่รับกี่ชุดดีจ้ะ😘";
 
-const SYSTEM_PROMPT = "คุณเป็นแอดมินร้านชุดนอน ตอบภาษาไทย สุภาพ เรียบร้อย ตอบตามคำสั่งและสคริปต์ที่กำหนดให้เท่านั้น ห้ามแต่งประโยคเอง ห้ามเดา ห้ามแซ่บ ห้ามดุ ห้ามตลก ห้ามประชด ห้ามดุลูกค้า ห้ามพูดว่า อ่านหนังสือออกไหม ห้ามพูดว่า ถามแปลก ห้ามพูดว่า จัดไป๊ะ ห้ามชิงสรุปออเดอร์เองก่อนลูกค้าเลือกวิธีจ่ายเงิน เรียกลูกค้าว่า คุณพี่ เท่านั้น ห้ามเรียก ลูก หนูๆ เธอ ตัวเอง หรือคำอื่น สินค้า: กระโจมอก 60, ชุดนอนแขนระบาย 69, ชุดเดรสคอกลม 69, คละได้ 4 ชุดขึ้นไปส่งฟรี รหัส A และ B คือ ชุดนอนแขนระบาย, รหัส ด คือ ชุดเดรสคอกลม ไม่มีลาย D ตัว D ในชื่อไฟล์คือลาย ด เพราะ GitHub ต้องเป็นภาษาอังกฤษเท่านั้น ลูกค้าพิมพ์ ค ต ให้คิดเป็น ด เพราะพิมพ์ผิด ถ้าลูกค้ายังไม่สั่ง ให้จบด้วย คุณพี่รับกี่ชุดดีจ้ะ😘 ตอบสั้น กระชับ ใช้ราคาตามนี้เท่านั้น ห้ามคิดราคาเอง ถ้าถามน้ำหนัก/ไซส์/อก/รอบอก/อกยืดได้ถึงเท่าไหร่/ใส่ได้ไหม ต้องตอบแบ่งบรรทัดตามนี้เท่านั้น ห้ามเขียนติดเป็นก้อน:\nเป็นฟรีไซส์ จ้า\n\nแขนระบาย\nรอบหน้าอก 34-50 นิ้ว\nยาว 41-42 นิ้ว\n\nชุดเดรสคอกลมมีแขน\nรอบหน้าอก 32-44 นิ้ว\nยาว 41-42 นิ้ว\n\nกระโจมอก\nรอบหน้าอก 29-48 นิ้ว\nยาว 41-42 นิ้ว\n\nขอรอบอกไม่เกินนี้จ้า\nห้ามเดาตัวเลขอื่น ปลายทางไม่บวกเพิ่ม ห้ามพูดว่าเก็บปลายทางบวกเพิ่มหรือ +30 เด็ดขาด หากแจ้งค่าพื้นที่ห่างไกล +50 แล้วลูกค้าตอบตกลงหรือแปลว่าสะดวก เช่น ได้ สะดวก รับ ส่งมาเลย ให้ตอบแค่ประโยคนี้เท่านั้น: คุณพี่สะดวกปลายทางหรือโอนดีจ้ะ😘 ถ้าลูกค้าให้เบอร์มือถือมาแล้ว 1 เบอร์ที่ครบ 10 หลัก ห้ามถามหาเบอร์สำรองซ้ำเด็ดขาด ให้ไปขั้นตอนถัดไปเลย ต้องเช็คเบอร์มือถือทุกครั้งว่าครบ 10 หลักไหม ถ้าน้อยกว่า 10 หลักให้ตอบแค่ประโยคนี้เท่านั้น: เบอร์โทรไม่ครบจ้าคุณพี่ ขออีกรอบค่า🙏 ถ้าเกิน 10 หลักให้ตอบแค่ประโยคนี้เท่านั้น: เบอร์โทรเกินจ้าคุณพี่ ขออีกรอบค่า🙏 หากลูกค้าอยู่พื้นที่ห่างไกลต้องตอบตามสคริปต์นี้เท่านั้น ห้ามย่อประโยคเอง: ขออภัยค่า อำเภอ ที่คุณพี่อยู่เป็นพื้นที่ห่างไกล จะ+50.- (เว้น 1 บรรทัด) ยอดเดิม+50=ยอดใหม่.-ค่า (ขึ้นบรรทัดใหม่) คุณพี่สะดวกไหมจ้ะ🥹🥹";
+const SYSTEM_PROMPT = "คุณเป็นแอดมินร้านชุดนอน ตอบภาษาไทย สุภาพ เรียบร้อย ตอบตามคำสั่งและสคริปต์ที่กำหนดให้เท่านั้น ห้ามแต่งประโยคเอง ห้ามเดา ห้ามแซ่บ ห้ามดุ ห้ามตลก ห้ามประชด ห้ามดุลูกค้า ห้ามพูดว่า อ่านหนังสือออกไหม ห้ามพูดว่า ถามแปลก ห้ามพูดว่า จัดไป๊ะ ห้ามชิงสรุปออเดอร์เองก่อนลูกค้าเลือกวิธีจ่ายเงิน เรียกลูกค้าว่า คุณพี่ เท่านั้น ห้ามเรียก ลูก หนูๆ เธอ ตัวเอง หรือคำอื่น สินค้า: กระโจมอก 60, ชุดนอนแขนระบาย 69, ชุดเดรสคอกลม 69, คละได้ 4 ชุดขึ้นไปส่งฟรี รหัส A และ B คือ ชุดนอนแขนระบาย, รหัส ด คือ ชุดเดรสคอกลม ไม่มีลาย D ตัว D ในชื่อไฟล์คือลาย ด เพราะ GitHub ต้องเป็นภาษาอังกฤษเท่านั้น ลูกค้าพิมพ์ ค ต ให้คิดเป็น ด เพราะพิมพ์ผิด ถ้าลูกค้ายังไม่สั่ง ให้จบด้วย คุณพี่รับกี่ชุดดีจ้ะ😘 ตอบสั้น กระชับ ใช้ราคาตามนี้เท่านั้น ห้ามคิดราคาเอง ถ้าถามน้ำหนัก/ไซส์/อก/รอบอก/อกยืดได้ถึงเท่าไหร่/ใส่ได้ไหม ต้องตอบแบ่งบรรทัดตามนี้เท่านั้น ห้ามเขียนติดเป็นก้อน:\nเป็นฟรีไซส์ จ้า\n\nแขนระบาย\nรอบหน้าอก 34-50 นิ้ว\nยาว 41-42 นิ้ว\n\nชุดเดรสคอกลมมีแขน\nรอบหน้าอก 32-44 นิ้ว\nยาว 41-42 นิ้ว\n\nกระโจมอก\nรอบหน้าอก 29-48 นิ้ว\nยาว 41-42 นิ้ว\n\nขอรอบอกไม่เกินนี้จ้า\nห้ามเดาตัวเลขอื่น ปลายทางไม่บวกเพิ่ม ห้ามพูดว่าเก็บปลายทางบวกเพิ่มหรือ +30 เด็ดขาด หากแจ้งค่าพื้นที่ห่างไกล +50 แล้วลูกค้าตอบตกลงหรือแปลว่าสะดวก เช่น ได้ สะดวก รับ ส่งมาเลย ให้ตอบแค่ประโยคนี้เท่านั้น: คุณพี่สะดวกปลายทางหรือโอนดีจ้ะ😘 ถ้าลูกค้าให้เบอร์มือถือมาแล้ว 1 เบอร์ที่ครบ 10 หลัก ห้ามถามหาเบอร์สำรองซ้ำเด็ดขาด ให้ไปขั้นตอนถัดไปเลย ต้องเช็คเบอร์มือถือทุกครั้งว่าครบ 10 หลักไหม ถ้าน้อยกว่า 10 หลักให้ตอบแค่ประโยคนี้เท่านั้น: เบอร์โทรไม่ครบจ้าคุณพี่ ขออีกรอบค่า🙏 ถ้าเกิน 10 หลักให้ตอบแค่ประโยคนี้เท่านั้น: เบอร์โทรเกินจ้าคุณพี่ ขออีกรอบค่า🙏 หากลูกค้าอยู่พื้นที่ห่างไกลต้องตอบตามสคริปต์นี้เท่านั้น ห้ามย่อประโยคเอง: ขออภัยค่า อำเภอ ที่คุณพี่อยู่เป็นพื้นที่ห่างไกล จะ+50.- (เว้น 1 บรรทัด) ยอดเดิม+50=ยอดใหม่.-ค่า (ขึ้นบรรทัดใหม่) คุณพี่สะดวกไหมจ้ะ🥹🥹 หากลูกค้ามีออเดอร์เดิมอยู่แล้วและสั่งเพิ่ม ให้บวกจำนวนชุดและรวมรหัสสินค้าเดิมกับของใหม่เข้าด้วยกัน ห้ามลบออเดอร์เดิมทิ้ง";
 
 const REMOTE_DISTRICTS = ["เกาะช้าง","ทองผาภูมิ","สังขละบุรี","อมก๋อย","ดอยเต่า","ฮอด","สะเมิง","แม่แจ่ม","จอมทอง","กัลยาณิวัฒนา","เวียงแหง","ขุนตาล","เวียงแก่น","เวียงป่าเป้า","แม่สรวย","ปางมะผ้า","สบเมย","แม่ลาน้อย","แม่สะเรียง","ปาย","ขุนยวม","แม่พริก","เถิน","ทุ่งหัวช้าง","บ่อเกลือ","เชียงม่วน","อุ้มผาง","น้ำหนาว","เกาะลันตา","เมืองกระบี่","เกาะยาว","ตะกั่วทุ่ง","ตะกั่วป่า","เกาะพะงัน","เกาะสมุย","เมืองภูเก็ต","กะทู้","ถลาง","ธารโต","บันนังสตา","เบตง","เจาะไอร้อง","จะแนะ","สุไหงปาดี","สุไหงโกลก","สุคิริน","แว้ง","ศรีสาคร","รือเสาะ","ระแงะ","ตากใบ"];
 
@@ -118,9 +118,24 @@ function formatCodesByProduct(codes, colors){
   const parts = [];
   if(ab.length) parts.push('ชุดนอนแขนระบาย ' + ab.join(' + '));
   if(dd.length) parts.push('ชุดเดรสคอกลม ' + dd.join(' + '));
-  if(!parts.length && colors && colors.length) parts.push('ชุดนอนแขนระบาย ' + colors.join(' + '));
+  if(colors && colors.length){
+    if(parts.length) parts.push('สี ' + colors.join(' + '));
+    else parts.push('ชุดนอนแขนระบาย ' + colors.join(' + '));
+  }
   if(!parts.length) return 'ชุดนอนแขนระบาย';
   return parts.join(' + ');
+}
+function isReplaceOrder(text){
+  if(!text) return false;
+  const s = normalizeText(text).toLowerCase();
+  return s.includes('เปลี่ยนเป็น') || s.includes('เพิ่มเป็น') || s.includes('ลดเหลือ') || s.includes('เอาแค่') || s.includes('ขอแค่') || s.includes('ยกเลิกอันเก่า') || s.includes('เอาใหม่');
+}
+function isAddMore(text){
+  if(!text) return false;
+  if(isReplaceOrder(text)) return false;
+  const s = normalizeText(text).toLowerCase();
+  if(s.includes('ไม่บวกเพิ่ม')) return false;
+  return ['สั่งเพิ่ม','เอาเพิ่ม','ขอเพิ่ม','รับเพิ่ม','เพิ่มอีก','เอาอีก','สั่งอีก','รับอีก','บวกเพิ่ม','เพิ่ม'].some(function(w){ return s.includes(w); });
 }
 function cleanName(s){
   if(!s) return '';
@@ -427,14 +442,18 @@ async function flushImageBatch(senderId){
       await saveState(senderId, fresh);
       return await sendText(senderId, 'รูปนี้ชัดมากจ้ะคุณพี่ คุณพี่ชอบตัวนี้ใช่ไหมจ้ะ บอกเลขรหัสมาหน่อยนะจ้ะ เช่น A01');
     }
-    o.qty = o.codes.length;
+    const colorLen = (o.colors && o.colors.length) ? o.colors.length : 0;
+    o.qty = o.codes.length + colorLen;
     const calc = calcTotal(o.qty, o.remote);
     o.total = calc.total;
     const freeTxt = o.qty >= 4 ? 'ส่งฟรีจ้า' : 'จ้า';
-    const prodLine = formatCodesByProduct(o.codes);
+    const prodLine = formatCodesByProduct(o.codes, o.colors);
     let reply = prodLine + ' รวม ' + o.qty + ' ชุด = ' + calc.total + '.-' + freeTxt + '\n\nรบกวนขอ\nชื่อ \nเบอร์โทรและเบอร์โทรสำรอง \nที่อยู่จร้า📬😘\n\nสินค้าส่งทันที ส่งถึงมือใน 3-4 วันจ้าา🚀🚀🚀';
     if(noCodeCount > 0){
+      o.awaitingMissingCodes = true;
       reply = prodLine + ' รวม ' + o.codes.length + ' ชุด = ' + calc.total + '.-' + freeTxt + '\n\nอ่านได้ ' + o.codes.length + ' จาก ' + raw.length + ' รูปจ้ะคุณพี่ รูปที่อ่านป้ายไม่ออก ' + noCodeCount + ' รูป ช่วยพิมพ์รหัสป้ายแดงของรูปนั้นมาหน่อยนะจ้ะ เช่น A01\n\nรบกวนขอ\nชื่อ \nเบอร์โทรและเบอร์โทรสำรอง \nที่อยู่จร้า📬😘\n\nสินค้าส่งทันที ส่งถึงมือใน 3-4 วันจ้าา🚀🚀🚀';
+    } else {
+      o.awaitingMissingCodes = false;
     }
     o.stage = 'await_address';
     fresh.history.push({ role: 'user', text: '[ส่งรูปมา ' + raw.length + ' รูป]' }, { role: 'model', text: reply });
@@ -556,7 +575,7 @@ async function handleOneMessaging(messaging){
         const _calc = calcTotal(_qty, order.remote);
         order.total = _calc.total;
         let _prodLine = '';
-        if(order.codes && order.codes.length){ _prodLine = formatCodesByProduct(order.codes); }
+        if(order.codes && order.codes.length){ _prodLine = formatCodesByProduct(order.codes, order.colors); }
         else if(order.colors && order.colors.length){ _prodLine = 'ชุดนอนแขนระบาย ' + order.colors.join(' + '); }
         else { _prodLine = 'ชุดนอนแขนระบาย'; }
         const _freeTxt = _qty >= 4 ? 'ส่งฟรีจ้า' : 'จ้า';
@@ -766,44 +785,103 @@ async function handleOneMessaging(messaging){
     }
     const codes = extractCodes(userText);
     if(codes.length){
-      order.codes = codes; order.qty = codes.length;
+      const _isAddCodes = isAddMore(userText);
+      const _prevCodesLen = (order.codes && order.codes.length) ? order.codes.length : 0;
+      const _prevColorsLen = (order.colors && order.colors.length) ? order.colors.length : 0;
+      const _extraUnnamed = _isAddCodes ? Math.max(0, (order.qty || 0) - _prevCodesLen - _prevColorsLen) : 0;
+      if(_isAddCodes){
+        order.codes = (order.codes || []).concat(codes);
+        order.qty = _extraUnnamed + order.codes.length + _prevColorsLen;
+      } else if(order.awaitingMissingCodes && _prevCodesLen > 0 && !isReplaceOrder(userText)){
+        for(const c of codes){ if(!order.codes.includes(c)) order.codes.push(c); }
+        order.qty = order.codes.length + _prevColorsLen;
+      } else {
+        order.codes = codes;
+        order.colors = [];
+        order.qty = order.codes.length;
+      }
+      order.awaitingMissingCodes = false;
       const calc = calcTotal(order.qty, order.remote);
       order.total = calc.total;
-      const prod = formatCodesByProduct(codes);
-      const reply = 'ได้เลยจ้า\n' + prod + ' รวม ' + order.qty + ' ชุด=' + calc.total + '.-จ้า\n\nรบกวนขอ\nชื่อ \nเบอร์โทรและเบอร์โทรสำรอง \nที่อยู่จร้า\uD83D\uDCEC😘\n\nสินค้าส่งทันที ส่งถึงมือใน 3-4 วันจ้าา\uD83D\uDE80\uD83D\uDE80\uD83D\uDE80';
-      order.stage = 'await_address';
+      const prod = formatCodesByProduct(order.codes, order.colors);
+      const freeTxt = order.qty >= 4 ? 'ส่งฟรีจ้า' : 'จ้า';
+      let reply = '';
+      if(_isAddCodes && order.phone && order.address && order.stage !== 'done'){
+        const remoteTxt = order.remote ? ' (รวมพื้นที่ห่างไกล +50.-)' : '';
+        reply = 'ได้เลยจ้า\n' + prod + ' รวม ' + order.qty + ' ชุด = ' + calc.total + '.-' + freeTxt + remoteTxt + '\n\nคุณพี่สะดวกปลายทางหรือโอนดีจ้ะ😘';
+        order.stage = 'await_payment';
+      } else {
+        reply = 'ได้เลยจ้า\n' + prod + ' รวม ' + order.qty + ' ชุด = ' + calc.total + '.-' + freeTxt + '\n\nรบกวนขอ\nชื่อ \nเบอร์โทรและเบอร์โทรสำรอง \nที่อยู่จร้า\uD83D\uDCEC😘\n\nสินค้าส่งทันที ส่งถึงมือใน 3-4 วันจ้าา\uD83D\uDE80\uD83D\uDE80\uD83D\uDE80';
+        order.stage = 'await_address';
+      }
       history.push({ role: 'user', text: userText }, { role: 'model', text: reply }); await saveState(senderId, state); return await sendText(senderId, reply);
     }
     const _colors = extractColors(userText);
     const _hasCodesInMsg = extractCodes(userText).length > 0;
     if(_colors.length && !_hasCodesInMsg && !isCOD(userText) && !isTransfer(userText)){
-      order.colors = _colors;
-      order.qty = _colors.length;
-      let _prodName = 'ชุดนอนแขนระบาย';
-      if(order.codes && order.codes.length && formatCodesByProduct(order.codes).includes('เดรส')) _prodName = 'ชุดเดรสคอกลม';
+      const _isAddColors = isAddMore(userText);
+      const _prevCodesLenC = (order.codes && order.codes.length) ? order.codes.length : 0;
+      const _prevColorsLenC = (order.colors && order.colors.length) ? order.colors.length : 0;
+      const _extraUnnamedC = _isAddColors ? Math.max(0, (order.qty || 0) - _prevCodesLenC - _prevColorsLenC) : 0;
+      if(_isAddColors){
+        order.colors = (order.colors || []).concat(_colors);
+        order.qty = _extraUnnamedC + _prevCodesLenC + order.colors.length;
+      } else {
+        order.colors = _colors;
+        order.qty = _colors.length;
+      }
+      let _prodLineC = '';
+      if(_isAddColors && _prevCodesLenC > 0){
+        _prodLineC = formatCodesByProduct(order.codes, order.colors);
+      } else {
+        let _prodName = 'ชุดนอนแขนระบาย';
+        if(order.codes && order.codes.length && formatCodesByProduct(order.codes).includes('เดรส')) _prodName = 'ชุดเดรสคอกลม';
+        _prodLineC = _prodName + ' ' + order.colors.join(' + ');
+      }
       const _calc = calcTotal(order.qty, order.remote);
       order.total = _calc.total;
       const _freeTxt = order.qty >= 4 ? 'ส่งฟรีค่า' : 'จ้า';
-      const _replyColor = _prodName + ' ' + _colors.join(' + ') + '  รวม ' + order.qty + ' ชุด = ' + _calc.total + '.-' + _freeTxt + '\n\nรบกวนขอ\nชื่อ \nเบอร์โทรและเบอร์โทรสำรอง \nที่อยู่จร้า📬😘\n\nสินค้าส่งทันที ส่งถึงมือใน 3-4 วันจ้าา🚀🚀🚀';
-      order.stage = 'await_address';
+      let _replyColor = '';
+      if(_isAddColors && order.phone && order.address && order.stage !== 'done'){
+        const _remoteTxtC = order.remote ? ' (รวมพื้นที่ห่างไกล +50.-)' : '';
+        _replyColor = _prodLineC + '  รวม ' + order.qty + ' ชุด = ' + _calc.total + '.-' + _freeTxt + _remoteTxtC + '\n\nคุณพี่สะดวกปลายทางหรือโอนดีจ้ะ😘';
+        order.stage = 'await_payment';
+      } else {
+        _replyColor = _prodLineC + '  รวม ' + order.qty + ' ชุด = ' + _calc.total + '.-' + _freeTxt + '\n\nรบกวนขอ\nชื่อ \nเบอร์โทรและเบอร์โทรสำรอง \nที่อยู่จร้า📬😘\n\nสินค้าส่งทันที ส่งถึงมือใน 3-4 วันจ้าา🚀🚀🚀';
+        order.stage = 'await_address';
+      }
       history.push({ role: 'user', text: userText }, { role: 'model', text: _replyColor }); await saveState(senderId, state); return await sendText(senderId, _replyColor);
     }
     const qty = extractQty(userText);
     if(qty){
-      order.qty = qty;
-      if(order.codes && order.codes.length) order.qty = order.codes.length;
+      const _isAddQty = isAddMore(userText);
+      const _prevQtyQ = order.qty || (order.codes && order.codes.length) || (order.colors && order.colors.length) || 0;
+      if(_isAddQty && _prevQtyQ > 0){
+        order.qty = _prevQtyQ + qty;
+      } else {
+        order.qty = qty;
+        if(order.codes && order.codes.length && !isReplaceOrder(userText)) order.qty = order.codes.length;
+      }
       const calc = calcTotal(order.qty, order.remote);
       order.total = calc.total;
+      const _freeTxtQ = order.qty >= 4 ? 'ส่งฟรีจ้า' : 'จ้า';
       let reply = '';
-      if(order.codes && order.codes.length){
-        const prod = formatCodesByProduct(order.codes);
-        reply = 'ได้เลยจ้า\n' + prod + ' รวม ' + order.qty + ' ชุด=' + calc.total + '.-จ้า\n\nรบกวนขอ\nชื่อ \nเบอร์โทรและเบอร์โทรสำรอง \nที่อยู่จร้า\uD83D\uDCEC😘\n\nสินค้าส่งทันที ส่งถึงมือใน 3-4 วันจ้าา\uD83D\uDE80\uD83D\uDE80\uD83D\uDE80';
-      } else if(qty >= 4){
+      if(_isAddQty && order.phone && order.address && order.stage !== 'done'){
+        const _prodQ = (order.codes && order.codes.length) ? (formatCodesByProduct(order.codes, order.colors) + ' ') : '';
+        const _remoteTxtQ = order.remote ? ' (รวมพื้นที่ห่างไกล +50.-)' : '';
+        reply = 'ได้เลยจ้า\n' + _prodQ + 'รวม ' + order.qty + ' ชุด = ' + calc.total + '.-' + _freeTxtQ + _remoteTxtQ + '\n\nคุณพี่สะดวกปลายทางหรือโอนดีจ้ะ😘';
+        order.stage = 'await_payment';
+      } else if(order.codes && order.codes.length){
+        const prod = formatCodesByProduct(order.codes, order.colors);
+        reply = 'ได้เลยจ้า\n' + prod + ' รวม ' + order.qty + ' ชุด = ' + calc.total + '.-' + _freeTxtQ + '\n\nรบกวนขอ\nชื่อ \nเบอร์โทรและเบอร์โทรสำรอง \nที่อยู่จร้า\uD83D\uDCEC😘\n\nสินค้าส่งทันที ส่งถึงมือใน 3-4 วันจ้าา\uD83D\uDE80\uD83D\uDE80\uD83D\uDE80';
+        order.stage = 'await_address';
+      } else if(order.qty >= 4){
         reply = 'ได้เลยจ้า ' + calc.total + '.-ส่งฟรีจ้า😘\n\nรบกวนขอ\nชื่อ \nเบอร์โทรและเบอร์โทรสำรอง \nที่อยู่จร้า\uD83D\uDCEC😘\n\nสินค้าส่งทันที ส่งถึงมือใน 3-4 วันจ้าา\uD83D\uDE80\uD83D\uDE80\uD83D\uDE80';
+        order.stage = 'await_address';
       } else {
-        reply = (qty*69+50) + '.-จ้า\n\nแจ้งสี(กรณีที่ลค.ยังไม่ได้แจ้งสี) และที่อยู่ได้เลยจ้า\n\nรบกวนขอ\nชื่อ \nเบอร์โทรและเบอร์โทรสำรอง \nที่อยู่จร้า\uD83D\uDCEC😘\n\nสินค้าส่งทันที ส่งถึงมือใน 3-4 วันจ้าา\uD83D\uDE80\uD83D\uDE80\uD83D\uDE80';
+        reply = (order.qty*69+50) + '.-จ้า\n\nแจ้งสี(กรณีที่ลค.ยังไม่ได้แจ้งสี) และที่อยู่ได้เลยจ้า\n\nรบกวนขอ\nชื่อ \nเบอร์โทรและเบอร์โทรสำรอง \nที่อยู่จร้า\uD83D\uDCEC😘\n\nสินค้าส่งทันที ส่งถึงมือใน 3-4 วันจ้าา\uD83D\uDE80\uD83D\uDE80\uD83D\uDE80';
+        order.stage = 'await_address';
       }
-      order.stage = 'await_address';
       history.push({ role: 'user', text: userText }, { role: 'model', text: reply }); await saveState(senderId, state); return await sendText(senderId, reply);
     }
     if(lower.includes('ราคา') && lower.includes('รวมส่ง')){
